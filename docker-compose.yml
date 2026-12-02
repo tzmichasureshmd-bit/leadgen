@@ -10,3 +10,6 @@ services:
     volumes:
       - ./data:/app/data
       - ./public/uploads:/app/public/uploads
+    dns:
+      - 8.8.8.8
+      - 8.8.4.4
