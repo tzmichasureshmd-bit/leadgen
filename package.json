@@ -5,7 +5,7 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "start": "cross-env NODE_OPTIONS=--max-old-space-size=4096 PORT=3001 node start_server.js",
+    "start": "cross-env NODE_OPTIONS=--max-old-space-size=512 PORT=3001 node start_server.js",
     "lint": "next lint",
     "export": "next export",
     "postcss": "sass ./public/assets/scss/style.scss ./public/assets/css/style.css && postcss ./public/assets/css/style.css -o ./public/assets/css/style.css",
