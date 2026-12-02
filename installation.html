@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tzmicha IT Solutions - Installation Guide</title>
+
+  <!-- Tailwind (same as before, easy to edit) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Fonts: Space Grotesk (headings) + Inter (body) + JetBrains Mono (commands) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+
+  <style>
+    :root { --brand: #5d5fef; --brand-dark: #4a4cd8; --ink: #1e293b; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Inter', sans-serif; color: var(--ink); }
+    h1, h2, h3, .display { font-family: 'Space Grotesk', sans-serif; }
+    .mono { font-family: 'JetBrains Mono', monospace; }
+    .brand { color: var(--brand); }
+    .bg-brand { background-color: var(--brand); }
+    .bg-brand-dark { background-color: var(--brand-dark); }
+    .ring-brand { --tw-ring-color: var(--brand); }
+
+    /* step number badge */
+    .step-badge {
+      width: 44px; height: 44px; min-width: 44px;
+      display: flex; align-items: center; justify-content: center;
+      border-radius: 14px; font-weight: 700; font-family: 'Space Grotesk', sans-serif;
+      background: var(--brand); color: #fff; font-size: 1.15rem;
+    }
+    /* a completed step dims its badge to green check */
+    .step.done .step-badge { background: #16a34a; }
+    .step.done .done-tick { display: inline; }
+    .step .done-tick { display: none; }
+
+    /* file-name / command chip */
+    .chip {
+      display: inline-flex; align-items: center; gap: .5rem;
+      background: #fff1f1; color: #dc2626; border: 1px solid #fecaca;
+      padding: .35rem .7rem; border-radius: .6rem; font-family: 'JetBrains Mono', monospace;
+      font-weight: 600; font-size: .95rem; word-break: break-all;
+    }
+
+    /* copy button feedback */
+    .copied::after { content: "Copied!"; }
+
+    /* accordion (native details) */
+    details.help { border: 1px solid #e5e7eb; border-radius: 14px; background:#fff; }
+    details.help > summary {
+      cursor: pointer; list-style: none; padding: 1rem 1.25rem;
+      font-weight: 600; display: flex; align-items: center; gap: .6rem;
+    }
+    details.help > summary::-webkit-details-marker { display: none; }
+    details.help[open] > summary { border-bottom: 1px solid #eef0f3; }
+    details.help .plus { transition: transform .2s; }
+    details.help[open] .plus { transform: rotate(45deg); }
+
+    /* sticky progress */
+    .progress-track { height: 8px; background:#e9e9fb; border-radius:99px; overflow:hidden; }
+    .progress-fill { height:100%; background:var(--brand); width:0; transition: width .3s ease; }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .progress-fill, #carousel-win, #carousel-mac { transition: none !important; }
+    }
+  </style>
+</head>
+<body class="bg-white">
+
+  <!-- ===================== HERO ===================== -->
+  <header class="relative overflow-hidden">
+    <div class="absolute inset-0 bg-gradient-to-b from-[#f3f3ff] to-white"></div>
+    <div class="relative max-w-4xl mx-auto px-6 pt-20 pb-14 text-center">
+      <span class="inline-block text-sm font-semibold tracking-wide brand bg-white border border-[#e0e0fb] rounded-full px-4 py-1 mb-6 shadow-sm">
+        Setup Guide
+      </span>
+      <h1 class="text-4xl sm:text-6xl font-bold leading-tight mb-5">
+        Thanks for downloading! 🎉
+      </h1>
+      <h2 class="inline-block text-lg sm:text-xl font-semibold uppercase tracking-wide text-white bg-brand rounded-lg px-4 py-2 mb-5">
+        Tzmicha IT Solutions — Lead Generation Tool Setup
+      </h2>
+      <p class="text-lg text-gray-600 max-w-2xl mx-auto">
+        Pick your system below and follow the steps <strong>in order</strong>.
+        Each step is short. If something goes wrong, every section has a
+        <strong>“Common problems”</strong> helper at the bottom.
+      </p>
+      <p class="text-gray-500 mt-4">
+        Need help? Contact us at <strong>admin@tzmichasolutions.com</strong>
+      </p>
+    </div>
+  </header>
+
+  <!-- ===================== PLATFORM PICKER ===================== -->
+  <section class="pb-16 pt-4 bg-white">
+    <h2 class="text-xl font-semibold mb-6 text-center text-gray-700">First, choose your computer</h2>
+
+    <!-- Setup Guide GIF -->
+    <div class="text-center mb-8">
+      <video src="https://media.tenor.com/YziWYkqZndYAAAPo/dm4uz3-foekoe.mp4"
+             autoplay loop muted playsinline
+             class="inline-block rounded-lg"
+             style="width:220px; max-width:80%; height:auto;"></video>
+    </div>
+
+    <div class="max-w-4xl mx-auto px-6 grid sm:grid-cols-2 gap-6">
+
+      <!-- Windows -->
+      <button onclick="showOS('windows')"
+        class="group text-left bg-white p-7 rounded-2xl border-2 border-gray-200 hover:border-[#5d5fef] hover:shadow-lg transition">
+        <div class="flex items-center gap-3 mb-3">
+          <img src="https://cdn-icons-png.flaticon.com/128/270/270831.png" class="w-9 h-9"/>
+          <h3 class="text-xl font-semibold">Windows</h3>
+        </div>
+        <p class="text-gray-600 text-sm mb-3">Just double-clicking — <strong>no typing needed.</strong></p>
+        <span class="inline-flex items-center gap-1 text-[#5d5fef] font-semibold text-sm group-hover:gap-2 transition-all">
+          Show Windows steps →
+        </span>
+      </button>
+
+      <!-- Mac -->
+      <button onclick="showOS('mac')"
+        class="group text-left bg-white p-7 rounded-2xl border-2 border-gray-200 hover:border-[#5d5fef] hover:shadow-lg transition">
+        <div class="flex items-center gap-3 mb-3">
+          <img src="https://cdn-icons-png.flaticon.com/128/732/732181.png" class="w-9 h-9"/>
+          <h3 class="text-xl font-semibold">macOS</h3>
+        </div>
+        <p class="text-gray-600 text-sm mb-3">A few <strong>copy-paste</strong> commands (we made them one-click).</p>
+        <span class="inline-flex items-center gap-1 text-[#5d5fef] font-semibold text-sm group-hover:gap-2 transition-all">
+          Show macOS steps →
+        </span>
+      </button>
+
+    </div>
+  </section>
+
+  <!-- ===================== WINDOWS ===================== -->
+  <section id="windows" class="hidden bg-[#fafafe] border-t">
+    <!-- sticky header + progress -->
+    <div class="sticky top-0 z-20 bg-white/95 backdrop-blur border-b shadow-sm">
+      <div class="max-w-5xl mx-auto px-6 py-4 flex items-center justify-between gap-4">
+        <div class="flex items-center gap-3">
+          <img src="https://cdn-icons-png.flaticon.com/128/270/270831.png" class="w-7 h-7"/>
+          <h2 class="text-lg sm:text-xl font-bold">Windows Installation</h2>
+        </div>
+        <a href="https://youtu.be/f3zQqBFvPZ8" target="_blank" rel="noopener"
+           class="inline-flex items-center gap-2 bg-red-600 hover:bg-red-700 text-white text-sm font-semibold px-4 py-2 rounded-lg transition">
+          ▶ Watch video
+        </a>
+      </div>
+      <div class="max-w-5xl mx-auto px-6 pb-3">
+        <div class="flex items-center gap-3">
+          <div class="progress-track flex-1"><div id="progress-win" class="progress-fill"></div></div>
+          <span id="progress-win-text" class="text-xs font-semibold text-gray-500 whitespace-nowrap">0 of 5 done</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="max-w-5xl mx-auto px-6 py-12 flex flex-col gap-6">
+
+      <!-- STEP 0 — UNZIP (the key missing step) -->
+      <div class="step bg-white rounded-2xl border border-gray-200 p-6 sm:p-7 shadow-sm">
+        <div class="flex items-start gap-4">
+          <div class="step-badge">0<span class="done-tick">✓</span></div>
+          <div class="flex-1">
+            <div class="flex items-center flex-wrap gap-2 mb-1">
+              <h3 class="text-lg font-semibold">Unzip the downloaded file</h3>
+              <span class="text-[11px] font-bold uppercase tracking-wide bg-[#5d5fef] text-white px-2 py-0.5 rounded">Windows only · do this first</span>
+            </div>
+            <p class="text-gray-600 mb-4">Your download is a <strong>ZIP file</strong>. You must extract it before anything else — double-clicking files <em>inside</em> the ZIP will not work.</p>
+            <ol class="space-y-2 text-gray-700 mb-4 list-decimal pl-5">
+              <li>It usually lands in your <strong>Downloads</strong> folder (a file ending in <span class="chip">.zip</span>).</li>
+              <li><strong>Drag it to your Desktop</strong> so it's easy to find.</li>
+              <li><strong>Right-click</strong> the ZIP → <strong>Extract All…</strong> → <strong>Extract</strong>.</li>
+              <li>Open the new folder that appears. <strong>Every step below happens inside this folder.</strong></li>
+            </ol>
+            <label class="inline-flex items-center gap-2 text-sm font-medium text-gray-700 cursor-pointer select-none">
+              <input type="checkbox" class="step-check w-5 h-5 accent-[#5d5fef]" data-flow="win"> Mark this step done
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <!-- STEP 1 — NODE -->
+      <div class="step bg-white rounded-2xl border border-gray-200 p-6 sm:p-7 shadow-sm">
+        <div class="flex items-start gap-4">
+          <div class="step-badge">1<span class="done-tick">✓</span></div>
+          <div class="flex-1">
+            <h3 class="text-lg font-semibold mb-1">Install Node.js</h3>
+            <p class="text-gray-600 mb-3">
+              Inside the folder, find the file <span class="chip">node_for_windows</span> and <strong>double-click</strong> it.
+              Follow the installer: click <strong>Next</strong> a few times, accept the terms, then <strong>Install</strong> → <strong>Finish</strong>.
+            </p>
+            <p class="text-sm text-gray-500 mb-4">This is a one-time setup. Already have Node.js? You can skip to Step 2.</p>
+
+            <!-- carousel -->
+            <div class="relative w-full overflow-hidden rounded-xl border border-gray-200 bg-gray-50 mb-4">
+              <div id="carousel-win" class="flex transition-transform duration-500" data-index="0">
+                <img src="https://mcusercontent.com/385185488e96c2387bba7596f/images/cb02f033-ec2e-2d40-f2d1-ca99c9acd871.png" class="w-full flex-shrink-0" alt="Node.js installer step">
+                <img src="https://mcusercontent.com/385185488e96c2387bba7596f/images/f608e0d3-def0-ad38-1ff4-832b7b66b584.png" class="w-full flex-shrink-0" alt="Node.js installer step">
+                <img src="https://mcusercontent.com/385185488e96c2387bba7596f/images/bb7a5221-aa24-9843-57cf-f642b2e14ea6.png" class="w-full flex-shrink-0" alt="Node.js installer step">
+                <img src="https://mcusercontent.com/385185488e96c2387bba7596f/images/28c89c80-1612-77cc-2383-4350e0332169.png" class="w-full flex-shrink-0" alt="Node.js installer step">
+                <img src="https://mcusercontent.com/385185488e96c2387bba7596f/images/3206698a-2241-67c7-a092-3a7cac17bc5d.png" class="w-full flex-shrink-0" alt="Node.js installer step">
+              </div>
+              <button onclick="moveCarousel('carousel-win',-1)" aria-label="Previous"
+                class="absolute top-1/2 left-3 -translate-y-1/2 bg-white/90 hover:bg-white border border-gray-300 w-10 h-10 rounded-full shadow">◀</button>
+              <button onclick="moveCarousel('carousel-win',1)" aria-label="Next"
+                class="absolute top-1/2 right-3 -translate-y-1/2 bg-white/90 hover:bg-white border border-gray-300 w-10 h-10 rounded-full shadow">▶</button>
+              <div class="absolute bottom-2 left-1/2 -translate-x-1/2 text-xs bg-black/60 text-white px-2 py-0.5 rounded-full">
+                <span id="carousel-win-counter">1</span> / 5
+              </div>
+            </div>
+
+            <label class="inline-flex items-center gap-2 text-sm font-medium text-gray-700 cursor-pointer select-none">
+              <input type="checkbox" class="step-check w-5 h-5 accent-[#5d5fef]" data-flow="win"> Mark this step done
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <!-- STEP 2 — INSTALLER -->
+      <div class="step bg-white rounded-2xl border border-gray-200 p-6 sm:p-7 shadow-sm">
+        <div class="flex items-start gap-4">
+          <div class="step-badge">2<span class="done-tick">✓</span></div>
+          <div class="flex-1">
+            <h3 class="text-lg font-semibold mb-1">Run the Installer</h3>
+            <p class="text-gray-600 mb-4">
+              Back in the folder, <strong>double-click</strong> the file <span class="chip">installer</span>.
+              A window opens, does some work, and <strong>closes by itself</strong> — just wait for it to finish.
+            </p>
+            <a href="https://mcusercontent.com/385185488e96c2387bba7596f/images/a41cbda8-039b-290d-cd2a-e57c35d93cf1.png" target="_blank" rel="noopener" class="block mb-4">
+              <img src="https://mcusercontent.com/385185488e96c2387bba7596f/images/a41cbda8-039b-290d-cd2a-e57c35d93cf1.png" class="w-full rounded-xl border border-gray-200" alt="Installer running">
+            </a>
+            <label class="inline-flex items-center gap-2 text-sm font-medium text-gray-700 cursor-pointer select-none">
+              <input type="checkbox" class="step-check w-5 h-5 accent-[#5d5fef]" data-flow="win"> Mark this step done
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <!-- STEP 3 — STARTER -->
+      <div class="step bg-white rounded-2xl border border-gray-200 p-6 sm:p-7 shadow-sm">
+        <div class="flex items-start gap-4">
+          <div class="step-badge">3<span class="done-tick">✓</span></div>
+          <div class="flex-1">
+            <h3 class="text-lg font-semibold mb-1">Start the app</h3>
+            <p class="text-gray-600 mb-4">
+              Double-click the file <span class="chip">starter</span>.
+              A window opens <strong>and stays open</strong> — that's the app running.
+              <strong>Keep this window open</strong> while you use the app.
+            </p>
+            <a href="https://mcusercontent.com/385185488e96c2387bba7596f/images/ee948d93-24ae-bf95-3cf9-4ee58321cc01.png" target="_blank" rel="noopener" class="block mb-4">
+              <img src="https://mcusercontent.com/385185488e96c2387bba7596f/images/ee948d93-24ae-bf95-3cf9-4ee58321cc01.png" class="w-full rounded-xl border border-gray-200" alt="Starter window">
+            </a>
+            <label class="inline-flex items-center gap-2 text-sm font-medium text-gray-700 cursor-pointer select-none">
+              <input type="checkbox" class="step-check w-5 h-5 accent-[#5d5fef]" data-flow="win"> Mark this step done
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <!-- STEP 4 — OPEN -->
+      <div class="step bg-white rounded-2xl border border-gray-200 p-6 sm:p-7 shadow-sm">
+        <div class="flex items-start gap-4">
+          <div class="step-badge">4<span class="done-tick">✓</span></div>
+          <div class="flex-1">
+            <h3 class="text-lg font-semibold mb-1">Open the app in your browser</h3>
+            <p class="text-gray-600 mb-4">
+              Open any browser (Chrome or Edge) and go to the address below. The app will load — you're done!
+            </p>
+            <div class="flex items-center gap-2 flex-wrap mb-4">
+              <span class="chip">http://localhost:3000</span>
+              <button onclick="copyText('http://localhost:3000', this)"
+                class="text-sm font-semibold bg-[#5d5fef] hover:bg-[#4a4cd8] text-white px-3 py-1.5 rounded-lg transition">Copy link</button>
+              <a href="http://localhost:3000" target="_blank" rel="noopener"
+                class="text-sm font-semibold border border-gray-300 hover:border-[#5d5fef] px-3 py-1.5 rounded-lg transition">Open now ↗</a>
+            </div>
+            <a href="https://mcusercontent.com/385185488e96c2387bba7596f/images/fb848118-428d-154c-75ef-c7860b6713c1.png" target="_blank" rel="noopener" class="block mb-4">
+              <img src="https://mcusercontent.com/385185488e96c2387bba7596f/images/fb848118-428d-154c-75ef-c7860b6713c1.png" class="w-full rounded-xl border border-gray-200" alt="App running in browser">
+            </a>
+            <label class="inline-flex items-center gap-2 text-sm font-medium text-gray-700 cursor-pointer select-none">
+              <input type="checkbox" class="step-check w-5 h-5 accent-[#5d5fef]" data-flow="win"> Mark this step done
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <!-- WINDOWS TROUBLESHOOTING -->
+      <div class="mt-4">
+        <h3 class="text-lg font-semibold mb-3 text-gray-700">Common problems (Windows)</h3>
+        <div class="flex flex-col gap-3">
+          <details class="help">
+            <summary><span class="text-[#5d5fef] plus text-xl leading-none">+</span> A blue popup says “Windows protected your PC”</summary>
+            <div class="px-5 pb-4 pt-3 text-gray-600">This is normal for new software. Click <strong>More info</strong>, then <strong>Run anyway</strong>. The app is safe — Windows just doesn't recognise it yet.</div>
+          </details>
+          <details class="help">
+            <summary><span class="text-[#5d5fef] plus text-xl leading-none">+</span> Nothing happens when I double-click a file</summary>
+            <div class="px-5 pb-4 pt-3 text-gray-600">Two common causes: (1) You didn't <strong>extract the ZIP</strong> — go back to Step 0. (2) <strong>Node.js isn't installed</strong> — do Step 1 first, then try again.</div>
+          </details>
+          <details class="help">
+            <summary><span class="text-[#5d5fef] plus text-xl leading-none">+</span> localhost:3000 won't open</summary>
+            <div class="px-5 pb-4 pt-3 text-gray-600">Make sure the <strong>starter</strong> window from Step 3 is still open. If you closed it, double-click <span class="chip">starter</span> again, then reload the page.</div>
+          </details>
+        </div>
+      </div>
+
+      <div class="text-center mt-8">
+        <h4 class="text-2xl sm:text-3xl font-bold">🎉 Congratulations your setup completed! 🥳</h4>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== MAC ===================== -->
+  <section id="mac" class="hidden bg-[#fafafe] border-t">
+    <div class="sticky top-0 z-20 bg-white/95 backdrop-blur border-b shadow-sm">
+      <div class="max-w-5xl mx-auto px-6 py-4 flex items-center justify-between gap-4">
+        <div class="flex items-center gap-3">
+          <img src="https://cdn-icons-png.flaticon.com/128/732/732181.png" class="w-7 h-7"/>
+          <h2 class="text-lg sm:text-xl font-bold">macOS Installation</h2>
+        </div>
+        <a href="https://youtu.be/VFXDvQRlkcQ" target="_blank" rel="noopener"
+           class="inline-flex items-center gap-2 bg-red-600 hover:bg-red-700 text-white text-sm font-semibold px-4 py-2 rounded-lg transition">
+          ▶ Watch video
+        </a>
+      </div>
+      <div class="max-w-5xl mx-auto px-6 pb-3">
+        <div class="flex items-center gap-3">
+          <div class="progress-track flex-1"><div id="progress-mac" class="progress-fill"></div></div>
+          <span id="progress-mac-text" class="text-xs font-semibold text-gray-500 whitespace-nowrap">0 of 5 done</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="max-w-5xl mx-auto px-6 py-12 flex flex-col gap-6">
+
+      <!-- STEP 1 — NODE -->
+      <div class="step bg-white rounded-2xl border border-gray-200 p-6 sm:p-7 shadow-sm">
+        <div class="flex items-start gap-4">
+          <div class="step-badge">1<span class="done-tick">✓</span></div>
+          <div class="flex-1">
+            <h3 class="text-lg font-semibold mb-1">Install Node.js</h3>
+            <p class="text-gray-600 mb-4">
+              Inside the folder, find <span class="chip">node_for_mac</span> and <strong>double-click</strong> it.
+              Follow the installer to the end (Continue → Agree → Install).
+            </p>
+            <div class="relative w-full overflow-hidden rounded-xl border border-gray-200 bg-gray-50 mb-4">
+              <div id="carousel-mac" class="flex transition-transform duration-500" data-index="0">
+                <img src="https://mcusercontent.com/385185488e96c2387bba7596f/images/5a1cb2ba-0dbe-7c86-9a3a-b83ab3457fb8.jpeg" class="w-full flex-shrink-0" alt="Node.js mac installer step">
+                <img src="https://mcusercontent.com/385185488e96c2387bba7596f/images/7326dadc-cb92-4042-7911-602264632b01.jpeg" class="w-full flex-shrink-0" alt="Node.js mac installer step">
+                <img src="https://mcusercontent.com/385185488e96c2387bba7596f/images/3d510f3e-1e8c-fe2c-ef42-9cf271e5bc8b.jpeg" class="w-full flex-shrink-0" alt="Node.js mac installer step">
+                <img src="https://mcusercontent.com/385185488e96c2387bba7596f/images/7d7a129a-787c-f027-99f6-24e6b34784fe.jpeg" class="w-full flex-shrink-0" alt="Node.js mac installer step">
+                <img src="https://mcusercontent.com/385185488e96c2387bba7596f/images/30f2f670-67a9-ef34-4fab-95ee5fe13a29.jpeg" class="w-full flex-shrink-0" alt="Node.js mac installer step">
+              </div>
+              <button onclick="moveCarousel('carousel-mac',-1)" aria-label="Previous"
+                class="absolute top-1/2 left-3 -translate-y-1/2 bg-white/90 hover:bg-white border border-gray-300 w-10 h-10 rounded-full shadow">◀</button>
+              <button onclick="moveCarousel('carousel-mac',1)" aria-label="Next"
+                class="absolute top-1/2 right-3 -translate-y-1/2 bg-white/90 hover:bg-white border border-gray-300 w-10 h-10 rounded-full shadow">▶</button>
+              <div class="absolute bottom-2 left-1/2 -translate-x-1/2 text-xs bg-black/60 text-white px-2 py-0.5 rounded-full">
+                <span id="carousel-mac-counter">1</span> / 5
+              </div>
+            </div>
+            <label class="inline-flex items-center gap-2 text-sm font-medium text-gray-700 cursor-pointer select-none">
+              <input type="checkbox" class="step-check w-5 h-5 accent-[#5d5fef]" data-flow="mac"> Mark this step done
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <!-- STEP 2 — TERMINAL -->
+      <div class="step bg-white rounded-2xl border border-gray-200 p-6 sm:p-7 shadow-sm">
+        <div class="flex items-start gap-4">
+          <div class="step-badge">2<span class="done-tick">✓</span></div>
+          <div class="flex-1">
+            <h3 class="text-lg font-semibold mb-1">Open Terminal in the folder</h3>
+            <p class="text-gray-600 mb-4">
+              <strong>Right-click</strong> the project folder (or <strong>Control + click</strong>) →
+              <strong>Services</strong> → <span class="chip">New Terminal at Folder</span>.
+              A black window called <strong>Terminal</strong> opens — that's normal. You'll paste 3 commands here.
+            </p>
+            <a href="https://mcusercontent.com/385185488e96c2387bba7596f/images/d49ed269-8047-fded-702b-f330d543a379.jpeg" target="_blank" rel="noopener" class="block mb-4">
+              <img src="https://mcusercontent.com/385185488e96c2387bba7596f/images/d49ed269-8047-fded-702b-f330d543a379.jpeg" class="w-full rounded-xl border border-gray-200" alt="Open terminal at folder">
+            </a>
+            <label class="inline-flex items-center gap-2 text-sm font-medium text-gray-700 cursor-pointer select-none">
+              <input type="checkbox" class="step-check w-5 h-5 accent-[#5d5fef]" data-flow="mac"> Mark this step done
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <!-- STEP 3 — npm install -->
+      <div class="step bg-white rounded-2xl border border-gray-200 p-6 sm:p-7 shadow-sm">
+        <div class="flex items-start gap-4">
+          <div class="step-badge">3<span class="done-tick">✓</span></div>
+          <div class="flex-1">
+            <h3 class="text-lg font-semibold mb-1">Install packages</h3>
+            <p class="text-gray-600 mb-3">Copy the command, paste it into Terminal, press <strong>Enter</strong>, and wait until it finishes.</p>
+            <div class="flex items-center justify-between gap-3 bg-[#1e293b] text-white rounded-xl px-4 py-3 mb-4">
+              <code class="mono text-sm sm:text-base">npm install</code>
+              <button onclick="copyText('npm install', this)"
+                class="text-xs font-semibold bg-white/15 hover:bg-white/25 px-3 py-1.5 rounded-lg transition whitespace-nowrap">Copy</button>
+            </div>
+            <a href="https://mcusercontent.com/385185488e96c2387bba7596f/images/0432e62f-6b01-8648-dcca-7d977dd798d2.png" target="_blank" rel="noopener" class="block mb-4">
+              <img src="https://mcusercontent.com/385185488e96c2387bba7596f/images/0432e62f-6b01-8648-dcca-7d977dd798d2.png" class="w-full rounded-xl border border-gray-200" alt="npm install running">
+            </a>
+            <label class="inline-flex items-center gap-2 text-sm font-medium text-gray-700 cursor-pointer select-none">
+              <input type="checkbox" class="step-check w-5 h-5 accent-[#5d5fef]" data-flow="mac"> Mark this step done
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <!-- STEP 4 — playwright -->
+      <div class="step bg-white rounded-2xl border border-gray-200 p-6 sm:p-7 shadow-sm">
+        <div class="flex items-start gap-4">
+          <div class="step-badge">4<span class="done-tick">✓</span></div>
+          <div class="flex-1">
+            <h3 class="text-lg font-semibold mb-1">Install browser files</h3>
+            <p class="text-gray-600 mb-3">Same as before — paste, press <strong>Enter</strong>, and wait.</p>
+            <div class="flex items-center justify-between gap-3 bg-[#1e293b] text-white rounded-xl px-4 py-3 mb-4">
+              <code class="mono text-sm sm:text-base">npx playwright install</code>
+              <button onclick="copyText('npx playwright install', this)"
+                class="text-xs font-semibold bg-white/15 hover:bg-white/25 px-3 py-1.5 rounded-lg transition whitespace-nowrap">Copy</button>
+            </div>
+            <a href="https://mcusercontent.com/385185488e96c2387bba7596f/images/dd1073af-e0a7-e042-ba29-4e8245b0c12e.png" target="_blank" rel="noopener" class="block mb-4">
+              <img src="https://mcusercontent.com/385185488e96c2387bba7596f/images/dd1073af-e0a7-e042-ba29-4e8245b0c12e.png" class="w-full rounded-xl border border-gray-200" alt="playwright install running">
+            </a>
+            <label class="inline-flex items-center gap-2 text-sm font-medium text-gray-700 cursor-pointer select-none">
+              <input type="checkbox" class="step-check w-5 h-5 accent-[#5d5fef]" data-flow="mac"> Mark this step done
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <!-- STEP 5 — npm start -->
+      <div class="step bg-white rounded-2xl border border-gray-200 p-6 sm:p-7 shadow-sm">
+        <div class="flex items-start gap-4">
+          <div class="step-badge">5<span class="done-tick">✓</span></div>
+          <div class="flex-1">
+            <h3 class="text-lg font-semibold mb-1">Start the app</h3>
+            <p class="text-gray-600 mb-3">Paste the last command and press <strong>Enter</strong>. Keep the Terminal window open.</p>
+            <div class="flex items-center justify-between gap-3 bg-[#1e293b] text-white rounded-xl px-4 py-3 mb-4">
+              <code class="mono text-sm sm:text-base">npm start</code>
+              <button onclick="copyText('npm start', this)"
+                class="text-xs font-semibold bg-white/15 hover:bg-white/25 px-3 py-1.5 rounded-lg transition whitespace-nowrap">Copy</button>
+            </div>
+            <p class="text-gray-600 mb-3">Then open any browser and go to:</p>
+            <div class="flex items-center gap-2 flex-wrap mb-4">
+              <span class="chip">http://localhost:3000</span>
+              <button onclick="copyText('http://localhost:3000', this)"
+                class="text-sm font-semibold bg-[#5d5fef] hover:bg-[#4a4cd8] text-white px-3 py-1.5 rounded-lg transition">Copy link</button>
+              <a href="http://localhost:3000" target="_blank" rel="noopener"
+                class="text-sm font-semibold border border-gray-300 hover:border-[#5d5fef] px-3 py-1.5 rounded-lg transition">Open now ↗</a>
+            </div>
+            <a href="https://mcusercontent.com/385185488e96c2387bba7596f/images/93ef2d05-b8de-3ec6-4602-7d1b250c1e9e.png" target="_blank" rel="noopener" class="block mb-4">
+              <img src="https://mcusercontent.com/385185488e96c2387bba7596f/images/93ef2d05-b8de-3ec6-4602-7d1b250c1e9e.png" class="w-full rounded-xl border border-gray-200" alt="npm start running">
+            </a>
+            <label class="inline-flex items-center gap-2 text-sm font-medium text-gray-700 cursor-pointer select-none">
+              <input type="checkbox" class="step-check w-5 h-5 accent-[#5d5fef]" data-flow="mac"> Mark this step done
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <!-- MAC TROUBLESHOOTING -->
+      <div class="mt-4">
+        <h3 class="text-lg font-semibold mb-3 text-gray-700">Common problems (macOS)</h3>
+        <div class="flex flex-col gap-3">
+          <details class="help">
+            <summary><span class="text-[#5d5fef] plus text-xl leading-none">+</span> Terminal says “command not found: npm”</summary>
+            <div class="px-5 pb-4 pt-3 text-gray-600">Node.js didn't install correctly. Redo <strong>Step 1</strong>, then <strong>close and reopen</strong> the Terminal (Step 2) before trying the commands again.</div>
+          </details>
+          <details class="help">
+            <summary><span class="text-[#5d5fef] plus text-xl leading-none">+</span> It asks for my password / permission</summary>
+            <div class="px-5 pb-4 pt-3 text-gray-600">That's normal. Type your Mac password (you won't see the characters as you type) and press <strong>Enter</strong>, or click <strong>Allow</strong> on any popup.</div>
+          </details>
+          <details class="help">
+            <summary><span class="text-[#5d5fef] plus text-xl leading-none">+</span> localhost:3000 won't open</summary>
+            <div class="px-5 pb-4 pt-3 text-gray-600">Keep the Terminal window from Step 5 <strong>open and running</strong>. If you closed it, reopen Terminal in the folder and run <span class="chip">npm start</span> again.</div>
+          </details>
+        </div>
+      </div>
+
+      <div class="text-center mt-8">
+        <h4 class="text-2xl sm:text-3xl font-bold">🎉 Congratulations your setup completed! 🥳</h4>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== SCRIPTS ===================== -->
+  <script>
+    // ---- Show a platform section and scroll to it (no hardcoded pixels) ----
+    function showOS(os) {
+      document.getElementById('windows').classList.add('hidden');
+      document.getElementById('mac').classList.add('hidden');
+      const el = document.getElementById(os);
+      el.classList.remove('hidden');
+      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    // ---- Carousel (each carousel keeps its own index via data attribute) ----
+    function moveCarousel(id, dir) {
+      const track = document.getElementById(id);
+      const total = track.children.length;
+      let i = parseInt(track.dataset.index || '0', 10);
+      i = (i + dir + total) % total;
+      track.dataset.index = i;
+      track.style.transform = `translateX(-${i * 100}%)`;
+      const counter = document.getElementById(id + '-counter');
+      if (counter) counter.textContent = i + 1;
+    }
+
+    // ---- Copy to clipboard with button feedback ----
+    function copyText(text, btn) {
+      const done = () => {
+        const original = btn.textContent;
+        btn.textContent = 'Copied!';
+        setTimeout(() => { btn.textContent = original; }, 1500);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done).catch(fallback);
+      } else { fallback(); }
+      function fallback() {
+        const t = document.createElement('textarea');
+        t.value = text; document.body.appendChild(t); t.select();
+        try { document.execCommand('copy'); done(); } catch (e) {}
+        document.body.removeChild(t);
+      }
+    }
+
+    // ---- Checklist + progress bar ----
+    function refreshProgress(flow) {
+      const boxes = document.querySelectorAll('.step-check[data-flow="' + flow + '"]');
+      let done = 0;
+      boxes.forEach(b => {
+        const card = b.closest('.step');
+        if (b.checked) { done++; card.classList.add('done'); }
+        else { card.classList.remove('done'); }
+      });
+      const total = boxes.length;
+      const fill = document.getElementById('progress-' + flow);
+      const text = document.getElementById('progress-' + flow + '-text');
+      if (fill) fill.style.width = (total ? (done / total) * 100 : 0) + '%';
+      if (text) text.textContent = done + ' of ' + total + ' done';
+    }
+
+    document.querySelectorAll('.step-check').forEach(box => {
+      box.addEventListener('change', () => refreshProgress(box.dataset.flow));
+    });
+  </script>
+</body>
+</html>

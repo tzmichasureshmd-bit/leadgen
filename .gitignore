@@ -1,0 +1,44 @@
+# Dependencies
+node_modules/
+
+# Next.js build output - keep built files but exclude cache
+.next/cache/
+out/
+
+# Environment variables - NEVER commit these
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# Secret / credential files - NEVER commit these
+d-access.json
+json-service.json
+keys.json
+phone_key.js
+
+# Local data (contains user info)
+data/
+
+# Logs
+*.log
+server_out.log
+server_test.log
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Backup folder
+MAIN CODE- BACKUP_ZIP FILE/
+
+# Node installers
+node_for_mac.pkg
+node_for_windows.msi
+
+# Timestamps
+timestamp.json
+
+# package-lock (optional: remove if you want to keep it)
+package-lock.json

@@ -1,0 +1,12 @@
+services:
+  leadgen:
+    build: .
+    container_name: leadgen-app
+    restart: always
+    ports:
+      - "3005:3001"
+    env_file:
+      - .env.local
+    volumes:
+      - ./data:/app/data
+      - ./public/uploads:/app/public/uploads

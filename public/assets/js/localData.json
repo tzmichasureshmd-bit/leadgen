@@ -1,0 +1,51 @@
+{
+  "email": [
+    "admin@tzmichasolutions.com"
+  ],
+  "phone": [
+    "+1-000-000-0000"
+  ],
+  "address": [
+    "Your Business Address"
+  ],
+  "company": [
+    "Tzmicha IT Solutions"
+  ],
+  "company_year": [
+    "2024"
+  ],
+  "country": [
+    "United States"
+  ],
+  "city": [
+    "Your City"
+  ],
+  "state": [
+    "Your State"
+  ],
+  "pin": [
+    "000000"
+  ],
+  "country_code": [
+    "+1"
+  ],
+  "product_url": [
+    ""
+  ],
+  "drive_folder_url": [
+    ""
+  ],
+  "ad_banner": [
+    "null"
+  ],
+  "youtubeLinks": [
+    "{\"installation\":\"\",\"mode\":\"\",\"exportdrive\":\"\",\"bulkWhatsapp\":\"\",\"live_scraping\":\"\",\"live_data\":\"\",\"search_engine\":\"\",\"map\":\"\",\"pvt\":\"\",\"gst\":\"\",\"global_dir\":\"\",\"indiamart\":\"\",\"justdial\":\"\",\"sulekha\":\"\",\"tradeindia\":\"\",\"exportersindia\":\"\",\"email\":\"\",\"phone\":\"\",\"whatsapp_num\":\"\",\"social_media\":\"\",\"ad_library\":\"\",\"ecommerce\":\"\",\"job\":\"\",\"website_data\":\"\",\"directory\":\"\",\"document\":\"\",\"image\":\"\",\"whois\":\"\",\"justdial_enquiry\":\"\",\"indiamart_enquiry\":\"\",\"b2c\":\"\",\"phone_link\":\"\",\"google_ad\":\"\",\"meta_ad\":\"\",\"mlm_diary\":\"\",\"lead_assign\":\"\",\"email_validation\":\"\",\"web_unlocker\":\"\",\"company_contact\":\"\",\"whatsapp_group\":\"\",\"real_estate\":\"\",\"new_version\":\"\",\"ad_link\":\"\",\"smart_leads\":\"\",\"msme_company\":\"\"}"
+  ],
+  "youtubeChannel": [
+    ""
+  ],
+  "imageLight": "/uploads/light.png",
+  "imageDark": "/uploads/dark.png",
+  "imageAdBanner": null,
+  "createdAt": "2025-01-01T00:00:00.000Z"
+}

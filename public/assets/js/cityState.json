@@ -1,0 +1,146 @@
+[
+  {
+    "name": "Andaman and Nicobar Islands",
+    "cities": ["Port Blair", "Garacharma", "Bambooflat", "Prothrapur", "Diglipur", "Mayabunder", "Rangat", "Car Nicobar", "Hut Bay", "Campbell Bay"]
+  },
+  {
+    "name": "Andhra Pradesh",
+    "cities": ["Visakhapatnam", "Vijayawada", "Guntur", "Nellore", "Kurnool", "Rajahmundry", "Tirupati", "Kakinada", "Kadapa", "Anantapur"]
+  },
+  {
+    "name": "Arunachal Pradesh",
+    "cities": ["Itanagar", "Naharlagun", "Pasighat", "Tawang", "Ziro", "Bomdila", "Along", "Tezu", "Roing", "Changlang"]
+  },
+  {
+    "name": "Assam",
+    "cities": ["Guwahati", "Silchar", "Dibrugarh", "Nagaon", "Jorhat", "Tinsukia", "Tezpur", "Bongaigaon", "Dhubri", "Diphu"]
+  },
+  {
+    "name": "Bihar",
+    "cities": ["Patna", "Gaya", "Bhagalpur", "Muzaffarpur", "Purnia", "Darbhanga", "Bihar Sharif", "Arrah", "Begusarai", "Katihar"]
+  },
+  {
+    "name": "Chandigarh",
+    "cities": ["Chandigarh", "Manimajra"]
+  },
+  {
+    "name": "Chhattisgarh",
+    "cities": ["Raipur", "Bhilai", "Bilaspur", "Korba", "Durg", "Rajnandgaon", "Raigarh", "Jagdalpur", "Ambikapur", "Chirmiri"]
+  },
+  {
+    "name": "Dadra and Nagar Haveli and Daman and Diu",
+    "cities": ["Silvassa", "Daman", "Diu", "Amli", "Naroli", "Khanvel", "Dadra", "Kachigam", "Moti Daman", "Nani Daman"]
+  },
+  {
+    "name": "Delhi",
+    "cities": ["New Delhi", "Delhi", "Dwarka", "Rohini", "Najafgarh", "Narela", "Saket", "Pitampura", "Shahdara", "Karol Bagh"]
+  },
+  {
+    "name": "Goa",
+    "cities": ["Panaji", "Vasco da Gama", "Margao", "Mapusa", "Ponda", "Mormugao", "Bicholim", "Curchorem", "Valpoi", "Canacona"]
+  },
+  {
+    "name": "Gujarat",
+    "cities": ["Ahmedabad", "Surat", "Vadodara", "Rajkot", "Bhavnagar", "Jamnagar", "Junagadh", "Gandhinagar", "Anand", "Nadiad"]
+  },
+  {
+    "name": "Haryana",
+    "cities": ["Faridabad", "Gurugram", "Panipat", "Ambala", "Yamunanagar", "Rohtak", "Hisar", "Karnal", "Sonipat", "Panchkula"]
+  },
+  {
+    "name": "Himachal Pradesh",
+    "cities": ["Shimla", "Dharamshala", "Solan", "Mandi", "Palampur", "Baddi", "Nahan", "Kullu", "Manali", "Una"]
+  },
+  {
+    "name": "Jammu and Kashmir",
+    "cities": ["Srinagar", "Jammu", "Anantnag", "Baramulla", "Sopore", "Kathua", "Udhampur", "Budgam", "Pulwama", "Rajouri"]
+  },
+  {
+    "name": "Jharkhand",
+    "cities": ["Ranchi", "Jamshedpur", "Dhanbad", "Bokaro Steel City", "Deoghar", "Hazaribagh", "Giridih", "Ramgarh", "Medininagar", "Chirkunda"]
+  },
+  {
+    "name": "Karnataka",
+    "cities": ["Bengaluru", "Mysuru", "Hubballi-Dharwad", "Mangaluru", "Belagavi", "Kalaburagi", "Davanagere", "Ballari", "Vijayapura", "Shivamogga"]
+  },
+  {
+    "name": "Kerala",
+    "cities": ["Thiruvananthapuram", "Kochi", "Kozhikode", "Kollam", "Thrissur", "Alappuzha", "Palakkad", "Kannur", "Kottayam", "Malappuram"]
+  },
+  {
+    "name": "Ladakh",
+    "cities": ["Leh", "Kargil", "Diskit", "Drass", "Nyoma", "Padum", "Khaltsi", "Sankoo", "Turtuk", "Hanle"]
+  },
+  {
+    "name": "Lakshadweep",
+    "cities": ["Kavaratti", "Agatti", "Minicoy", "Amini", "Andrott", "Kalpeni", "Kadmat", "Kiltan", "Chetlat", "Bitra"]
+  },
+  {
+    "name": "Madhya Pradesh",
+    "cities": ["Indore", "Bhopal", "Jabalpur", "Gwalior", "Ujjain", "Sagar", "Dewas", "Satna", "Ratlam", "Rewa"]
+  },
+  {
+    "name": "Maharashtra",
+    "cities": ["Mumbai", "Pune", "Nagpur", "Thane", "Nashik", "Pimpri-Chinchwad", "Chhatrapati Sambhajinagar", "Solapur", "Kalyan-Dombivli", "Vasai-Virar"]
+  },
+  {
+    "name": "Manipur",
+    "cities": ["Imphal", "Thoubal", "Bishnupur", "Churachandpur", "Kakching", "Ukhrul", "Senapati", "Tamenglong", "Jiribam", "Moirang"]
+  },
+  {
+    "name": "Meghalaya",
+    "cities": ["Shillong", "Tura", "Jowai", "Nongpoh", "Baghmara", "Williamnagar", "Nongstoin", "Mawkyrwat", "Resubelpara", "Cherrapunji"]
+  },
+  {
+    "name": "Mizoram",
+    "cities": ["Aizawl", "Lunglei", "Champhai", "Serchhip", "Kolasib", "Saiha", "Lawngtlai", "Mamit", "Bairabi", "Khawzawl"]
+  },
+  {
+    "name": "Nagaland",
+    "cities": ["Dimapur", "Kohima", "Mokokchung", "Tuensang", "Wokha", "Zunheboto", "Mon", "Phek", "Kiphire", "Longleng"]
+  },
+  {
+    "name": "Odisha",
+    "cities": ["Bhubaneswar", "Cuttack", "Rourkela", "Berhampur", "Sambalpur", "Puri", "Balasore", "Bhadrak", "Baripada", "Jharsuguda"]
+  },
+  {
+    "name": "Puducherry",
+    "cities": ["Puducherry", "Ozhukarai", "Karaikal", "Yanam", "Mahe", "Villianur", "Ariankuppam", "Mannadipet", "Bahour", "Nettapakkam"]
+  },
+  {
+    "name": "Punjab",
+    "cities": ["Ludhiana", "Amritsar", "Jalandhar", "Patiala", "Bathinda", "Mohali", "Pathankot", "Hoshiarpur", "Batala", "Moga"]
+  },
+  {
+    "name": "Rajasthan",
+    "cities": ["Jaipur", "Jodhpur", "Kota", "Bikaner", "Ajmer", "Udaipur", "Bhilwara", "Alwar", "Bharatpur", "Sikar"]
+  },
+  {
+    "name": "Sikkim",
+    "cities": ["Gangtok", "Namchi", "Gyalshing", "Mangan", "Singtam", "Rangpo", "Jorethang", "Ravangla", "Pelling", "Rhenock"]
+  },
+  {
+    "name": "Tamil Nadu",
+    "cities": ["Chennai", "Coimbatore", "Madurai", "Tiruchirappalli", "Salem", "Tirunelveli", "Tiruppur", "Erode", "Vellore", "Thoothukudi"]
+  },
+  {
+    "name": "Telangana",
+    "cities": ["Hyderabad", "Warangal", "Nizamabad", "Karimnagar", "Khammam", "Ramagundam", "Mahbubnagar", "Nalgonda", "Adilabad", "Siddipet"]
+  },
+  {
+    "name": "Tripura",
+    "cities": ["Agartala", "Udaipur", "Dharmanagar", "Kailashahar", "Belonia", "Khowai", "Ambassa", "Teliamura", "Sabroom", "Sonamura"]
+  },
+  {
+    "name": "Uttarakhand",
+    "cities": ["Dehradun", "Haridwar", "Roorkee", "Haldwani", "Rudrapur", "Kashipur", "Rishikesh", "Nainital", "Pithoragarh", "Almora"]
+  },
+  {
+    "name": "Uttar Pradesh",
+    "cities": ["Lucknow", "Kanpur", "Ghaziabad", "Agra", "Varanasi", "Meerut", "Prayagraj", "Noida", "Bareilly", "Aligarh"]
+  },
+  {
+    "name": "West Bengal",
+    "cities": ["Kolkata", "Howrah", "Durgapur", "Asansol", "Siliguri", "Bardhaman", "Malda", "Baharampur", "Habra", "Kharagpur"]
+  }
+]
