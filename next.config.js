@@ -3,7 +3,7 @@
 const nextConfig = {
   output: undefined,  // use output: 'export' for static pages. Uncomment the following line only for building purposes. By default, this line should remain commented out.
   reactStrictMode: true,
-  trailingSlash: true,
+  trailingSlash: false,
   swcMinify: true,
   basePath: "",
 	assetPrefix : "",
