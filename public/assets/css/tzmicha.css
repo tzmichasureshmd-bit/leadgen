@@ -1,0 +1,543 @@
+/* ============================================================
+   TZMICHA IT SOLUTIONS — LeadGen Dark Theme Override
+   FinPoint-inspired dark dashboard design
+   ============================================================ */
+
+/* ── 1. FORCE DARK AS DEFAULT via :root override ── */
+:root {
+  --color-primary: 99 102 241;
+  --color-primary-rgb: 99,102,241;
+  --color-secondary: 139 92 246;
+  --color-success: 34 197 94;
+  --color-info: 56 189 248;
+  --color-warning: 251 191 36;
+  --color-danger: 239 68 68;
+
+  /* Dark body by default */
+  --body-bg: 15 23 42;
+  --default-text-color: 203 213 225;
+  --default-border: 30 41 59;
+  --muted: 100 116 139;
+  --dark-rgb: 8 12 20;
+
+  /* Dark sidebar */
+  --menu-bg: 15 23 42;
+  --menu-border-color: 30 41 59;
+  --menu-prime-color: 148 163 184;
+
+  /* Dark header */
+  --header-bg: 15 23 42;
+  --header-prime-color: 148 163 184;
+  --header-border-color: 30 41 59;
+
+  --dark-bg: 15 23 42;
+  --dark-bg2: 22 33 55;
+}
+
+/* ── 2. LIGHT THEME (toggled via .light class on <html>) ── */
+html.light,
+html.default {
+  --body-bg: 242 246 249;
+  --default-text-color: 71 85 105;
+  --default-border: 226 232 240;
+  --muted: 140 144 151;
+  --dark-rgb: 14 16 20;
+  --menu-bg: 255 255 255;
+  --menu-border-color: 226 232 240;
+  --menu-prime-color: 100 116 139;
+  --header-bg: 255 255 255;
+  --header-prime-color: 100 116 139;
+  --header-border-color: 226 232 240;
+  --dark-bg: 30 41 59;
+  --dark-bg2: 249 250 251;
+}
+
+/* ── 3. GLOBAL DARK BASE ── */
+body {
+  background-color: rgb(var(--body-bg));
+  color: rgb(var(--default-text-color));
+  font-family: 'Inter', sans-serif;
+}
+
+/* ── 4. SIDEBAR ── */
+.app-sidebar {
+  background-color: rgb(15 23 42) !important;
+  border-right-color: rgb(30 41 59) !important;
+}
+
+html.light .app-sidebar,
+html.default .app-sidebar {
+  background-color: #fff !important;
+  border-right-color: rgb(226 232 240) !important;
+}
+
+.main-sidebar-header {
+  background-color: rgb(15 23 42) !important;
+  border-bottom-color: rgb(30 41 59) !important;
+}
+
+html.light .main-sidebar-header,
+html.default .main-sidebar-header {
+  background-color: #fff !important;
+  border-bottom-color: rgb(226 232 240) !important;
+}
+
+/* Sidebar brand logo text */
+.main-logo {
+  font-size: 1rem !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.02em;
+  color: #fff !important;
+  display: flex !important;
+  align-items: center;
+  gap: 8px;
+}
+
+html.light .main-logo,
+html.default .main-logo {
+  color: rgb(var(--color-primary)) !important;
+}
+
+.main-logo::before {
+  content: '';
+  display: inline-block;
+  width: 28px;
+  height: 28px;
+  background: linear-gradient(135deg, rgb(99 102 241), rgb(139 92 246));
+  border-radius: 8px;
+  flex-shrink: 0;
+}
+
+/* Sidebar menu items */
+.side-menu__item {
+  color: rgb(148 163 184) !important;
+  border-radius: 8px !important;
+  transition: all 0.15s ease !important;
+}
+
+.side-menu__item:hover,
+.side-menu__item.active {
+  background: rgba(99 102 241 / 0.15) !important;
+  color: #fff !important;
+}
+
+.side-menu__item.active {
+  background: linear-gradient(90deg, rgba(99 102 241 / 0.25), rgba(99 102 241 / 0.08)) !important;
+  border-left: 3px solid rgb(99 102 241) !important;
+}
+
+html.light .side-menu__item,
+html.default .side-menu__item {
+  color: rgb(71 85 105) !important;
+}
+
+html.light .side-menu__item:hover,
+html.default .side-menu__item:hover,
+html.light .side-menu__item.active,
+html.default .side-menu__item.active {
+  color: rgb(var(--color-primary)) !important;
+  background: rgba(99 102 241 / 0.08) !important;
+}
+
+.slide__category {
+  color: rgb(71 85 105) !important;
+  font-size: 0.65rem !important;
+  letter-spacing: 0.08em !important;
+}
+
+/* ── 5. HEADER ── */
+.header {
+  background-color: rgb(15 23 42) !important;
+  border-bottom-color: rgb(30 41 59) !important;
+  backdrop-filter: blur(8px);
+}
+
+html.light .header,
+html.default .header {
+  background-color: #fff !important;
+  border-bottom-color: rgb(226 232 240) !important;
+}
+
+/* ── 6. CARDS / BOXES ── */
+.box {
+  background-color: rgb(22 33 55) !important;
+  border: 1px solid rgb(30 41 59) !important;
+  border-radius: 12px !important;
+  box-shadow: 0 4px 24px rgba(0 0 0 / 0.25) !important;
+}
+
+html.light .box,
+html.default .box {
+  background-color: #fff !important;
+  border-color: rgb(226 232 240) !important;
+  box-shadow: 0 1px 8px rgba(15 23 42 / 0.06) !important;
+}
+
+.box-header {
+  border-bottom: 1px solid rgb(30 41 59) !important;
+  padding: 1rem 1.25rem !important;
+}
+
+html.light .box-header,
+html.default .box-header {
+  border-bottom-color: rgb(226 232 240) !important;
+}
+
+.box-title {
+  color: rgb(226 232 240) !important;
+  font-weight: 600 !important;
+  font-size: 0.875rem !important;
+}
+
+html.light .box-title,
+html.default .box-title {
+  color: rgb(30 41 59) !important;
+}
+
+/* ── 7. BODY BACKGROUND ── */
+.content {
+  background-color: rgb(15 23 42) !important;
+}
+
+html.light .content,
+html.default .content {
+  background-color: rgb(242 246 249) !important;
+}
+
+/* ── 8. STAT CARDS — FinPoint style ── */
+.box-body .flex.space-x-3 {
+  padding: 0.25rem 0;
+}
+
+/* Icon circles on stat cards */
+.bg-primary\/10 {
+  background: rgba(99 102 241 / 0.15) !important;
+}
+
+/* ── 9. TABLES ── */
+.ti-custom-table th {
+  background-color: rgb(22 33 55) !important;
+  color: rgb(100 116 139) !important;
+  border-bottom: 1px solid rgb(30 41 59) !important;
+}
+
+html.light .ti-custom-table th,
+html.default .ti-custom-table th {
+  background-color: rgb(248 250 252) !important;
+  color: rgb(71 85 105) !important;
+}
+
+.table tr {
+  border-color: rgb(30 41 59) !important;
+}
+
+html.light .table tr,
+html.default .table tr {
+  border-color: rgb(226 232 240) !important;
+}
+
+/* ── 10. FORMS ── */
+.ti-form-input,
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="number"],
+textarea,
+select {
+  background-color: rgb(15 23 42) !important;
+  border-color: rgb(30 41 59) !important;
+  color: rgb(203 213 225) !important;
+}
+
+html.light .ti-form-input,
+html.default .ti-form-input,
+html.light input[type="text"],
+html.default input[type="text"],
+html.light textarea,
+html.default textarea,
+html.light select,
+html.default select {
+  background-color: #fff !important;
+  border-color: rgb(203 213 225) !important;
+  color: rgb(30 41 59) !important;
+}
+
+.ti-form-input::placeholder,
+textarea::placeholder {
+  color: rgb(71 85 105) !important;
+}
+
+/* ── 11. BUTTONS ── */
+.ti-btn-outline.border-indigo-500,
+.ti-btn-outline.\!border-indigo-500 {
+  border-color: rgb(99 102 241) !important;
+}
+
+/* ── 12. DROPDOWN MENUS ── */
+.ti-dropdown-menu {
+  background-color: rgb(22 33 55) !important;
+  border-color: rgb(30 41 59) !important;
+  box-shadow: 0 8px 32px rgba(0 0 0 / 0.4) !important;
+}
+
+html.light .ti-dropdown-menu,
+html.default .ti-dropdown-menu {
+  background-color: #fff !important;
+  border-color: rgb(226 232 240) !important;
+}
+
+/* ── 13. MODALS ── */
+.ti-modal-box {
+  background-color: rgb(22 33 55) !important;
+  border: 1px solid rgb(30 41 59) !important;
+}
+
+html.light .ti-modal-box,
+html.default .ti-modal-box {
+  background-color: #fff !important;
+}
+
+/* ── 14. SCROLLBAR ── */
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+::-webkit-scrollbar-track {
+  background: rgb(15 23 42);
+}
+::-webkit-scrollbar-thumb {
+  background: rgb(30 41 59);
+  border-radius: 99px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgb(99 102 241);
+}
+
+html.light ::-webkit-scrollbar-track,
+html.default ::-webkit-scrollbar-track {
+  background: rgb(241 245 249);
+}
+html.light ::-webkit-scrollbar-thumb,
+html.default ::-webkit-scrollbar-thumb {
+  background: rgb(203 213 225);
+}
+
+/* ── 15. LOADER ── */
+#loader {
+  background-color: rgb(15 23 42) !important;
+}
+
+html.light #loader,
+html.default #loader {
+  background-color: #fff !important;
+}
+
+/* ── 16. REACT-SELECT dark ── */
+.react-select__control {
+  background-color: rgb(15 23 42) !important;
+  border-color: rgb(30 41 59) !important;
+}
+.react-select__menu {
+  background-color: rgb(22 33 55) !important;
+  border: 1px solid rgb(30 41 59) !important;
+}
+.react-select__option {
+  background-color: transparent !important;
+  color: rgb(203 213 225) !important;
+}
+.react-select__option:hover,
+.react-select__option--is-focused {
+  background-color: rgba(99 102 241 / 0.15) !important;
+}
+.react-select__single-value {
+  color: rgb(203 213 225) !important;
+}
+.react-select__placeholder {
+  color: rgb(71 85 105) !important;
+}
+
+html.light .react-select__control,
+html.default .react-select__control {
+  background-color: #fff !important;
+  border-color: rgb(203 213 225) !important;
+}
+html.light .react-select__menu,
+html.default .react-select__menu {
+  background-color: #fff !important;
+}
+html.light .react-select__single-value,
+html.default .react-select__single-value {
+  color: rgb(30 41 59) !important;
+}
+
+/* ── 17. DATA GRID (MUI) ── */
+.MuiDataGrid-root {
+  background-color: rgb(22 33 55) !important;
+  border-color: rgb(30 41 59) !important;
+  color: rgb(203 213 225) !important;
+}
+.MuiDataGrid-columnHeaders {
+  background-color: rgb(15 23 42) !important;
+  border-bottom-color: rgb(30 41 59) !important;
+}
+.MuiDataGrid-cell {
+  border-bottom-color: rgb(30 41 59) !important;
+  color: rgb(203 213 225) !important;
+}
+.MuiDataGrid-footerContainer {
+  background-color: rgb(15 23 42) !important;
+  border-top-color: rgb(30 41 59) !important;
+}
+.MuiTablePagination-root,
+.MuiTablePagination-selectLabel,
+.MuiTablePagination-displayedRows {
+  color: rgb(148 163 184) !important;
+}
+.MuiDataGrid-row:hover {
+  background-color: rgba(99 102 241 / 0.08) !important;
+}
+.MuiDataGrid-row.Mui-selected {
+  background-color: rgba(99 102 241 / 0.15) !important;
+}
+.MuiSvgIcon-root {
+  color: rgb(148 163 184) !important;
+}
+.MuiDataGrid-toolbarContainer button {
+  color: rgb(148 163 184) !important;
+}
+
+html.light .MuiDataGrid-root,
+html.default .MuiDataGrid-root {
+  background-color: #fff !important;
+  color: rgb(30 41 59) !important;
+}
+html.light .MuiDataGrid-columnHeaders,
+html.default .MuiDataGrid-columnHeaders {
+  background-color: rgb(248 250 252) !important;
+}
+html.light .MuiDataGrid-cell,
+html.default .MuiDataGrid-cell {
+  color: rgb(30 41 59) !important;
+  border-bottom-color: rgb(226 232 240) !important;
+}
+html.light .MuiDataGrid-footerContainer,
+html.default .MuiDataGrid-footerContainer {
+  background-color: #fff !important;
+}
+
+/* ── 18. SNACKBAR / TOAST ── */
+.Toastify__toast {
+  background-color: rgb(22 33 55) !important;
+  color: rgb(203 213 225) !important;
+  border: 1px solid rgb(30 41 59) !important;
+}
+
+/* ── 19. GRADIENT ACCENT CARDS ── */
+.box.bg-gradient-to-r.from-primary {
+  background: linear-gradient(135deg, rgb(99 102 241), rgb(139 92 246)) !important;
+}
+
+/* ── 20. BREADCRUMB / PAGE HEADER ── */
+.page-header-breadcrumb {
+  background-color: rgb(22 33 55) !important;
+  border-bottom: 1px solid rgb(30 41 59) !important;
+}
+
+html.light .page-header-breadcrumb,
+html.default .page-header-breadcrumb {
+  background-color: #fff !important;
+  border-bottom-color: rgb(226 232 240) !important;
+}
+
+/* ── 21. BADGE / PILL ── */
+.badge {
+  font-size: 0.7rem !important;
+  font-weight: 600 !important;
+  border-radius: 6px !important;
+}
+
+/* ── 22. PROGRESS BAR ── */
+.ti-main-progress {
+  background-color: rgb(30 41 59) !important;
+}
+
+html.light .ti-main-progress,
+html.default .ti-main-progress {
+  background-color: rgb(226 232 240) !important;
+}
+
+/* ── 23. SWITCHER PANEL ── */
+.offcanvas-body,
+.ti-offcanvas {
+  background-color: rgb(22 33 55) !important;
+  border-left: 1px solid rgb(30 41 59) !important;
+}
+
+html.light .offcanvas-body,
+html.default .offcanvas-body,
+html.light .ti-offcanvas,
+html.default .ti-offcanvas {
+  background-color: #fff !important;
+}
+
+/* ── 24. QUERY BOX ── */
+.queryBoxScrollbar {
+  background-color: rgb(15 23 42) !important;
+  border-color: rgb(30 41 59) !important;
+}
+
+html.light .queryBoxScrollbar,
+html.default .queryBoxScrollbar {
+  background-color: rgb(248 250 252) !important;
+}
+
+/* ── 25. TZMICHA BRANDING — Sidebar logo area ── */
+.main-sidebar-header .main-logo span,
+.main-sidebar-header .main-logo {
+  font-size: 0.9rem !important;
+}
+
+/* Hide default logo images, show text brand */
+.main-sidebar-header img.main-logo {
+  display: none !important;
+}
+
+/* ── 26. GENERAL TEXT COLORS ── */
+.text-gray-800,
+.dark\:text-white {
+  color: rgb(226 232 240) !important;
+}
+
+html.light .text-gray-800,
+html.default .text-gray-800 {
+  color: rgb(30 41 59) !important;
+}
+
+.text-gray-500 {
+  color: rgb(100 116 139) !important;
+}
+
+/* ── 27. POPUP / DIALOG DARK ── */
+.bg-white.rounded-md.shadow-lg {
+  background-color: rgb(22 33 55) !important;
+  border: 1px solid rgb(30 41 59) !important;
+}
+
+html.light .bg-white.rounded-md.shadow-lg,
+html.default .bg-white.rounded-md.shadow-lg {
+  background-color: #fff !important;
+  border: none !important;
+}
+
+/* ── 28. AUTHENTICATION PAGE ── */
+.authentication {
+  background-color: rgb(15 23 42) !important;
+}
+
+/* ── 29. SMOOTH TRANSITIONS ── */
+.app-sidebar,
+.header,
+.box,
+body {
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
