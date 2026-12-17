@@ -28,7 +28,7 @@ export default function FullScraperPage({
   const { isActivated, localUser, openSuccessPop, openSnackBar, handleSnackMessage, waitForInternetConnection, save_locally, saveData, fetchWhoAm, openBrowser, setIsToolRunning, queryLimitAmount, chunkArray, extractNumbersFromText, selectedStateName, handleIndiaStateCity, yt_links, isHistory, fetchLocalReminders, followUpRowData, assigning, fetch_json } = SE();
   const cancelRef = useRef(null);
   const stopRef = useRef(false);
-  useEffect(() => { cancelRef.current = axios.CancelToken.source(); fetchLocalReminders(folder); return () => cancelRef.current?.cancel?.("unmount"); }, []);
+  useEffect(() => { cancelRef.current = (() => { const c = new AbortController(); c.cancel = (m) => c.abort(m); c.token = c.signal; return c; })(); fetchLocalReminders(folder); return () => cancelRef.current?.abort?.("unmount"); }, []);
   const [stats, setStats] = useState(DEF);
   const [data, setData] = useState([]);
   const [queries, setQueries] = useState([]);
@@ -63,11 +63,11 @@ export default function FullScraperPage({
     setQueries(p => [...p, ...kws.flatMap(k => cities.map(c => ({ keyword: k, city: c }))).slice(0, limit - p.length)]);
     setForm({ keywords: "", city: "" }); handleIndiaStateCity("");
   };
-  const stop = () => { stopRef.current = true; cancelRef.current?.cancel("Stopped"); cancelRef.current = axios.CancelToken.source(); setIsScraping(false); setIsExtracting(false); setIsFindingWA(false); setIsToolRunning(false); openSnackBar(); handleSnackMessage("Process stopped!", "danger", "text-white"); };
+  const stop = () => { stopRef.current = true; cancelRef.current?.abort("Stopped"); cancelRef.current = (() => { const c = new AbortController(); c.cancel = (m) => c.abort(m); c.token = c.signal; return c; })(); setIsScraping(false); setIsExtracting(false); setIsFindingWA(false); setIsToolRunning(false); openSnackBar(); handleSnackMessage("Process stopped!", "danger", "text-white"); };
   const start = async () => {
     const hasInput = urlMode ? urlText.trim() : queries.length > 0;
     if (!hasInput) { openSnackBar(); handleSnackMessage("Please add queries.", "danger", "text-white"); return; }
-    setIsScraping(true); setIsToolRunning(true); stopRef.current = false; cancelRef.current = axios.CancelToken.source(); setData([]); setStats(DEF); setWaFound(0);
+    setIsScraping(true); setIsToolRunning(true); stopRef.current = false; cancelRef.current = (() => { const c = new AbortController(); c.cancel = (m) => c.abort(m); c.token = c.signal; return c; })(); setData([]); setStats(DEF); setWaFound(0);
     if (!await fetchWhoAm()) { setIsScraping(false); setIsToolRunning(false); return; }
     const browser = await openBrowser();
     if (!browser?.message) { openSnackBar(); handleSnackMessage("Failed to open browser!", "danger", "text-white"); setIsScraping(false); setIsToolRunning(false); return; }
@@ -80,14 +80,14 @@ export default function FullScraperPage({
       await waitForInternetConnection();
       try {
         const payload = urlMode ? { url: q, validate: !!isActivated } : { keyword: q.keyword, city: q.city, validate: !!isActivated };
-        const res = await axios.post(apiEndpoint, payload, { cancelToken: cancelRef.current.token });
+        const res = await axios.post(apiEndpoint, payload, { signal: cancelRef.current.signal });
         const raw = res.data || [];
         const rows = raw.map(r => (transformRow || defaultTransform)(r, q));
         all = [...all, ...rows]; setData([...all]); updStats(all);
         await save_locally(rows, label, folder);
         if (rows.filter(r => r.phone !== "N/A").length) saveData(rows, folder);
         if (!isActivated && all.length >= 20) { stop(); break; }
-      } catch (e) { if (!axios.isCancel(e)) console.log(e); }
+      } catch (e) { if (!(e?.name === "AbortError" || e?.code === "ERR_CANCELED")) console.log(e); }
     }
     if (all.length) openSuccessPop(); else { openSnackBar(); handleSnackMessage("No data found!", "danger", "text-white"); }
     setIsScraping(false); setIsToolRunning(false); setProgress({ index: 0, query: "" });
@@ -96,11 +96,11 @@ export default function FullScraperPage({
     if (!detailApi) return;
     const noData = data.filter(r => r.phone === "N/A" || r.email === "N/A");
     if (!noData.length) return;
-    setIsExtracting(true); cancelRef.current = axios.CancelToken.source();
+    setIsExtracting(true); cancelRef.current = (() => { const c = new AbortController(); c.cancel = (m) => c.abort(m); c.token = c.signal; return c; })();
     for (const row of noData) {
       if (stopRef.current) break;
       try {
-        const res = await axios.post(detailApi, { url: row.website || row.productUrl }, { cancelToken: cancelRef.current.token });
+        const res = await axios.post(detailApi, { url: row.website || row.productUrl }, { signal: cancelRef.current.signal });
         if (res.data) setData(p => p.map(r => (r.website === row.website || r.productUrl === row.productUrl) ? { ...r, phone: extractNumbersFromText([res.data.phone])[0] || r.phone, email: res.data.email || r.email, gst: res.data.gst || r.gst } : r));
       } catch (_) {}
     }
@@ -109,12 +109,12 @@ export default function FullScraperPage({
   const checkWhatsapp = async () => {
     const noWA = data.filter(r => r.phone !== "N/A" && r.whatsapp === "N/A");
     if (!noWA.length) { openSnackBar(); handleSnackMessage("No phone numbers!", "danger", "text-white"); return; }
-    setIsFindingWA(true); cancelRef.current = axios.CancelToken.source();
+    setIsFindingWA(true); cancelRef.current = (() => { const c = new AbortController(); c.cancel = (m) => c.abort(m); c.token = c.signal; return c; })();
     const chunks = chunkArray([...new Set(noWA.map(r => r.phone))], 500);
     let found = 0;
     for (const chunk of chunks) {
       if (stopRef.current) break;
-      try { const res = await axios.post("/api/check_whatsapp_api", { numbers: chunk, countryCode: localUser?.countryCode }, { cancelToken: cancelRef.current.token }); const wa = res.data.whatsapp_numbers || []; found += wa.length; setWaFound(found); setData(p => p.map(r => wa.includes(r.phone) ? { ...r, whatsapp: r.phone } : r)); } catch (_) {}
+      try { const res = await axios.post("/api/check_whatsapp_api", { numbers: chunk, countryCode: localUser?.countryCode }, { signal: cancelRef.current.signal }); const wa = res.data.whatsapp_numbers || []; found += wa.length; setWaFound(found); setData(p => p.map(r => wa.includes(r.phone) ? { ...r, whatsapp: r.phone } : r)); } catch (_) {}
     }
     setIsFindingWA(false); openSnackBar(); handleSnackMessage(found ? `${found} WhatsApp users found!` : "No WhatsApp users found.", found ? "white" : "danger", found ? "text-success" : "text-white");
   };

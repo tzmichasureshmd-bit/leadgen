@@ -25,7 +25,7 @@ export default function WhatsAppGroupScraper() {
   const { isActivated, openSuccessPop, openSnackBar, handleSnackMessage, waitForInternetConnection, save_locally, fetchWhoAm, openBrowser, setIsToolRunning, queryLimitAmount, selectedStateName, handleIndiaStateCity, yt_links, isHistory, fetch_json } = SE();
   const cancelRef = useRef(null);
   const stopRef = useRef(false);
-  useEffect(() => { cancelRef.current = axios.CancelToken.source(); return () => cancelRef.current?.cancel?.("unmount"); }, []);
+  useEffect(() => { cancelRef.current = (() => { const c = new AbortController(); c.cancel = (m) => c.abort(m); c.token = c.signal; return c; })(); return () => cancelRef.current?.abort?.("unmount"); }, []);
   const [stats, setStats] = useState(DEF);
   const [data, setData] = useState([]);
   const [queries, setQueries] = useState([]);
@@ -43,10 +43,10 @@ export default function WhatsAppGroupScraper() {
     setQueries(p => [...p, { keyword: kw, city }]);
     setForm({ keywords: "", city: "" }); handleIndiaStateCity("");
   };
-  const stop = () => { stopRef.current = true; cancelRef.current?.cancel("Stopped"); cancelRef.current = axios.CancelToken.source(); setIsScraping(false); setIsToolRunning(false); openSnackBar(); handleSnackMessage("Process stopped!", "danger", "text-white"); };
+  const stop = () => { stopRef.current = true; cancelRef.current?.abort("Stopped"); cancelRef.current = (() => { const c = new AbortController(); c.cancel = (m) => c.abort(m); c.token = c.signal; return c; })(); setIsScraping(false); setIsToolRunning(false); openSnackBar(); handleSnackMessage("Process stopped!", "danger", "text-white"); };
   const start = async () => {
     if (!queries.length) { openSnackBar(); handleSnackMessage("Please add queries.", "danger", "text-white"); return; }
-    setIsScraping(true); setIsToolRunning(true); stopRef.current = false; cancelRef.current = axios.CancelToken.source(); setData([]); setStats(DEF);
+    setIsScraping(true); setIsToolRunning(true); stopRef.current = false; cancelRef.current = (() => { const c = new AbortController(); c.cancel = (m) => c.abort(m); c.token = c.signal; return c; })(); setData([]); setStats(DEF);
     if (!await fetchWhoAm()) { setIsScraping(false); setIsToolRunning(false); return; }
     await openBrowser();
     let all = [];
@@ -56,11 +56,11 @@ export default function WhatsAppGroupScraper() {
       setProgress({ index: i + 1, query: label });
       await waitForInternetConnection();
       try {
-        const res = await axios.post("/api/whatsapp_group_scraper", { keyword: q.keyword, city: q.city }, { cancelToken: cancelRef.current.token });
+        const res = await axios.post("/api/whatsapp_group_scraper", { keyword: q.keyword, city: q.city }, { signal: cancelRef.current.signal });
         const raw = res.data || [];
         all = [...all, ...raw]; setData([...all]); setStats([{ ...DEF[0], text: all.length }]);
         await save_locally(raw, label, "wagroup_data");
-      } catch (e) { if (!axios.isCancel(e)) console.log(e); }
+      } catch (e) { if (!(e?.name === "AbortError" || e?.code === "ERR_CANCELED")) console.log(e); }
     }
     if (all.length) openSuccessPop(); else { openSnackBar(); handleSnackMessage("No WhatsApp groups found!", "danger", "text-white"); }
     setIsScraping(false); setIsToolRunning(false); setProgress({ index: 0, query: "" });

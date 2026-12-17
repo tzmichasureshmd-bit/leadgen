@@ -26,7 +26,7 @@ export default function WebsiteDataScraper() {
   const { openSuccessPop, openSnackBar, handleSnackMessage, setIsToolRunning, yt_links } = SE();
   const cancelRef = useRef(null);
   const stopRef = useRef(false);
-  useEffect(() => { cancelRef.current = axios.CancelToken.source(); return () => cancelRef.current?.cancel?.("unmount"); }, []);
+  useEffect(() => { cancelRef.current = (() => { const c = new AbortController(); c.cancel = (m) => c.abort(m); c.token = c.signal; return c; })(); return () => cancelRef.current?.abort?.("unmount"); }, []);
   const [stats, setStats] = useState(DEF);
   const [data, setData] = useState([]);
   const [input, setInput] = useState("");
@@ -36,19 +36,19 @@ export default function WebsiteDataScraper() {
 
   const updStats = d => setStats([{ ...DEF[0], text: d.length }, { ...DEF[1], text: d.filter(r => r.emails?.length).length }, { ...DEF[2], text: d.filter(r => r.phones?.length).length }]);
 
-  const stop = () => { stopRef.current = true; cancelRef.current?.cancel("Stopped"); cancelRef.current = axios.CancelToken.source(); setIsScanning(false); setIsToolRunning(false); openSnackBar(); handleSnackMessage("Scan stopped!", "danger", "text-white"); };
+  const stop = () => { stopRef.current = true; cancelRef.current?.abort("Stopped"); cancelRef.current = (() => { const c = new AbortController(); c.cancel = (m) => c.abort(m); c.token = c.signal; return c; })(); setIsScanning(false); setIsToolRunning(false); openSnackBar(); handleSnackMessage("Scan stopped!", "danger", "text-white"); };
 
   const start = async () => {
     const urls = [...new Set(input.split(/[\n,;]+/).map(u => u.trim()).filter(u => u.includes(".")))];
     if (!urls.length) { openSnackBar(); handleSnackMessage("Please enter website URLs.", "danger", "text-white"); return; }
-    setIsScanning(true); setIsToolRunning(true); stopRef.current = false; cancelRef.current = axios.CancelToken.source();
+    setIsScanning(true); setIsToolRunning(true); stopRef.current = false; cancelRef.current = (() => { const c = new AbortController(); c.cancel = (m) => c.abort(m); c.token = c.signal; return c; })();
     setData([]); setStats(DEF); setProgress({ current: 0, total: urls.length });
     const results = [];
     for (const [i, url] of urls.entries()) {
       if (stopRef.current) break;
       setProgress({ current: i + 1, total: urls.length });
       try {
-        const res = await axios.post("/api/website_data_scraper", { url, validity: deepScan }, { cancelToken: cancelRef.current.token });
+        const res = await axios.post("/api/website_data_scraper", { url, validity: deepScan }, { signal: cancelRef.current.signal });
         const r = res.data;
         results.push({ url: r.url || url, title: r.title || "N/A", description: r.description || "N/A", emails: r.emails || [], phones: r.phones || [], socialMediaLinks: r.socialMediaLinks || [], keywords: r.keywords || "N/A", emailsStr: (r.emails || []).join(", ") || "N/A", phonesStr: (r.phones || []).join(", ") || "N/A", socialStr: (r.socialMediaLinks || []).filter(s => s.url !== "N/A").map(s => `${s.title}: ${s.url}`).join(", ") || "N/A" });
         setData([...results]); updStats(results);

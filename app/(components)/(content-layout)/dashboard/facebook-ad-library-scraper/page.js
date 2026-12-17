@@ -22,7 +22,7 @@ export default function FacebookAdLibraryScraper() {
   const { isActivated, localUser, openSuccessPop, openSnackBar, handleSnackMessage, waitForInternetConnection, save_locally, saveData, fetchWhoAm, openBrowser, setIsToolRunning, queryLimitAmount, chunkArray, yt_links, isHistory, fetchLocalReminders, followUpRowData, assigning, fetch_json } = SE();
   const cancelRef = useRef(null);
   const stopRef = useRef(false);
-  useEffect(() => { cancelRef.current = axios.CancelToken.source(); fetchLocalReminders("facebook_ad_scraper"); return () => cancelRef.current?.cancel?.("unmount"); }, []);
+  useEffect(() => { cancelRef.current = (() => { const c = new AbortController(); c.cancel = (m) => c.abort(m); c.token = c.signal; return c; })(); fetchLocalReminders("facebook_ad_scraper"); return () => cancelRef.current?.abort?.("unmount"); }, []);
   const [stats, setStats] = useState(DEF);
   const [data, setData] = useState([]);
   const [queries, setQueries] = useState([]);
@@ -43,10 +43,10 @@ export default function FacebookAdLibraryScraper() {
     setQueries(p => [...p, { keyword: kw, country: form.country }]);
     setForm(p => ({ ...p, keyword: "" }));
   };
-  const stop = () => { stopRef.current = true; cancelRef.current?.cancel("Stopped"); cancelRef.current = axios.CancelToken.source(); setIsScraping(false); setIsFindingWA(false); setIsToolRunning(false); openSnackBar(); handleSnackMessage("Process stopped!", "danger", "text-white"); };
+  const stop = () => { stopRef.current = true; cancelRef.current?.abort("Stopped"); cancelRef.current = (() => { const c = new AbortController(); c.cancel = (m) => c.abort(m); c.token = c.signal; return c; })(); setIsScraping(false); setIsFindingWA(false); setIsToolRunning(false); openSnackBar(); handleSnackMessage("Process stopped!", "danger", "text-white"); };
   const start = async () => {
     if (!queries.length) { openSnackBar(); handleSnackMessage("Please add queries.", "danger", "text-white"); return; }
-    setIsScraping(true); setIsToolRunning(true); stopRef.current = false; cancelRef.current = axios.CancelToken.source(); setData([]); setStats(DEF); setWaFound(0);
+    setIsScraping(true); setIsToolRunning(true); stopRef.current = false; cancelRef.current = (() => { const c = new AbortController(); c.cancel = (m) => c.abort(m); c.token = c.signal; return c; })(); setData([]); setStats(DEF); setWaFound(0);
     if (!await fetchWhoAm()) { setIsScraping(false); setIsToolRunning(false); return; }
     const browser = await openBrowser();
     if (!browser?.message) { openSnackBar(); handleSnackMessage("Failed to open browser!", "danger", "text-white"); setIsScraping(false); setIsToolRunning(false); return; }
@@ -57,13 +57,13 @@ export default function FacebookAdLibraryScraper() {
       setProgress({ index: i + 1, query: label });
       await waitForInternetConnection();
       try {
-        const res = await axios.post("/api/facebook_ad_library", { keyword: q.keyword, country: q.country }, { cancelToken: cancelRef.current.token });
+        const res = await axios.post("/api/facebook_ad_library", { keyword: q.keyword, country: q.country }, { signal: cancelRef.current.signal });
         const raw = Array.isArray(res.data) ? res.data : (res.data?.data || []);
         const rows = raw.map(r => ({ title: r.page_name || r.title || "N/A", website: r.website || r.url || "N/A", email: r.email || "N/A", phone: r.phone || "N/A", adText: r.ad_creative_body || r.description || "N/A", adType: r.ad_delivery_start_time ? "Active" : "N/A", whatsapp: "N/A", keyword: q.keyword, city: q.country }));
         all = [...all, ...rows]; setData([...all]); updStats(all);
         await save_locally(rows, label, "facebook_data");
         if (!isActivated && all.length >= 20) { stop(); break; }
-      } catch (e) { if (!axios.isCancel(e)) console.log(e); }
+      } catch (e) { if (!(e?.name === "AbortError" || e?.code === "ERR_CANCELED")) console.log(e); }
     }
     if (all.length) { openSuccessPop(); saveData(all, "facebook_data"); } else { openSnackBar(); handleSnackMessage("No data found!", "danger", "text-white"); }
     setIsScraping(false); setIsToolRunning(false); setProgress({ index: 0, query: "" });
@@ -71,12 +71,12 @@ export default function FacebookAdLibraryScraper() {
   const checkWhatsapp = async () => {
     const noWA = data.filter(r => r.phone !== "N/A" && r.whatsapp === "N/A");
     if (!noWA.length) { openSnackBar(); handleSnackMessage("No phone numbers!", "danger", "text-white"); return; }
-    setIsFindingWA(true); cancelRef.current = axios.CancelToken.source();
+    setIsFindingWA(true); cancelRef.current = (() => { const c = new AbortController(); c.cancel = (m) => c.abort(m); c.token = c.signal; return c; })();
     const chunks = chunkArray([...new Set(noWA.map(r => r.phone))], 500);
     let found = 0;
     for (const chunk of chunks) {
       if (stopRef.current) break;
-      try { const res = await axios.post("/api/check_whatsapp_api", { numbers: chunk, countryCode: localUser?.countryCode }, { cancelToken: cancelRef.current.token }); const wa = res.data.whatsapp_numbers || []; found += wa.length; setWaFound(found); setData(p => p.map(r => wa.includes(r.phone) ? { ...r, whatsapp: r.phone } : r)); } catch (_) {}
+      try { const res = await axios.post("/api/check_whatsapp_api", { numbers: chunk, countryCode: localUser?.countryCode }, { signal: cancelRef.current.signal }); const wa = res.data.whatsapp_numbers || []; found += wa.length; setWaFound(found); setData(p => p.map(r => wa.includes(r.phone) ? { ...r, whatsapp: r.phone } : r)); } catch (_) {}
     }
     setIsFindingWA(false); openSnackBar(); handleSnackMessage(found ? `${found} WhatsApp users found!` : "No WhatsApp users found.", found ? "white" : "danger", found ? "text-success" : "text-white");
   };

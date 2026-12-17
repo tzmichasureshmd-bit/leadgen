@@ -26,7 +26,7 @@ export default function GSTNoScraper() {
   const { openSuccessPop, openSnackBar, handleSnackMessage, setIsToolRunning, yt_links } = SE();
   const cancelRef = useRef(null);
   const stopRef = useRef(false);
-  useEffect(() => { cancelRef.current = axios.CancelToken.source(); return () => cancelRef.current?.cancel?.("unmount"); }, []);
+  useEffect(() => { cancelRef.current = (() => { const c = new AbortController(); c.cancel = (m) => c.abort(m); c.token = c.signal; return c; })(); return () => cancelRef.current?.abort?.("unmount"); }, []);
   const [stats, setStats] = useState(DEF);
   const [data, setData] = useState([]);
   const [input, setInput] = useState("");
@@ -35,19 +35,19 @@ export default function GSTNoScraper() {
 
   const updStats = d => setStats([{ ...DEF[0], text: d.length }, { ...DEF[1], text: d.filter(r => r.business_tradename && r.business_tradename !== "N/A").length }, { ...DEF[2], text: d.filter(r => !r.business_tradename || r.business_tradename === "N/A").length }]);
 
-  const stop = () => { stopRef.current = true; cancelRef.current?.cancel("Stopped"); cancelRef.current = axios.CancelToken.source(); setIsSearching(false); setIsToolRunning(false); openSnackBar(); handleSnackMessage("Search stopped!", "danger", "text-white"); };
+  const stop = () => { stopRef.current = true; cancelRef.current?.abort("Stopped"); cancelRef.current = (() => { const c = new AbortController(); c.cancel = (m) => c.abort(m); c.token = c.signal; return c; })(); setIsSearching(false); setIsToolRunning(false); openSnackBar(); handleSnackMessage("Search stopped!", "danger", "text-white"); };
 
   const start = async () => {
     const gstNums = [...new Set(input.split(/[\n,;]+/).map(g => g.trim().toUpperCase()).filter(g => /\d{2}[A-Z]{5}\d{4}[A-Z][A-Z0-9]Z[A-Z0-9]/.test(g)))];
     if (!gstNums.length) { openSnackBar(); handleSnackMessage("Please enter valid GST numbers.", "danger", "text-white"); return; }
-    setIsSearching(true); setIsToolRunning(true); stopRef.current = false; cancelRef.current = axios.CancelToken.source();
+    setIsSearching(true); setIsToolRunning(true); stopRef.current = false; cancelRef.current = (() => { const c = new AbortController(); c.cancel = (m) => c.abort(m); c.token = c.signal; return c; })();
     setData([]); setStats(DEF); setProgress({ current: 0, total: gstNums.length });
     const results = [];
     for (const [i, gst] of gstNums.entries()) {
       if (stopRef.current) break;
       setProgress({ current: i + 1, total: gstNums.length });
       try {
-        const res = await axios.post("/api/gst_detail_scraper", { gst, name: "first_app" }, { cancelToken: cancelRef.current.token });
+        const res = await axios.post("/api/gst_detail_scraper", { gst, name: "first_app" }, { signal: cancelRef.current.signal });
         results.push({ business_gst: gst, ...res.data?.data, found: res.data?.status });
         setData([...results]); updStats(results);
       } catch (_) { results.push({ business_gst: gst, business_tradename: "N/A", found: false }); setData([...results]); }

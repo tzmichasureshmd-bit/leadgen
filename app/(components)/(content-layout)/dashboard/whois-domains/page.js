@@ -20,7 +20,7 @@ export default function WhoisDomains() {
   const { openSuccessPop, openSnackBar, handleSnackMessage, setIsToolRunning, yt_links } = SE();
   const cancelRef = useRef(null);
   const stopRef = useRef(false);
-  useEffect(() => { cancelRef.current = axios.CancelToken.source(); return () => cancelRef.current?.cancel?.("unmount"); }, []);
+  useEffect(() => { cancelRef.current = (() => { const c = new AbortController(); c.cancel = (m) => c.abort(m); c.token = c.signal; return c; })(); return () => cancelRef.current?.abort?.("unmount"); }, []);
   const [stats, setStats] = useState(DEF);
   const [data, setData] = useState([]);
   const [input, setInput] = useState("");
@@ -29,19 +29,19 @@ export default function WhoisDomains() {
 
   const updStats = d => setStats([{ ...DEF[0], text: d.length }, { ...DEF[1], text: d.filter(r => r.registrar !== "N/A").length }]);
 
-  const stop = () => { stopRef.current = true; cancelRef.current?.cancel("Stopped"); cancelRef.current = axios.CancelToken.source(); setIsChecking(false); setIsToolRunning(false); openSnackBar(); handleSnackMessage("Check stopped!", "danger", "text-white"); };
+  const stop = () => { stopRef.current = true; cancelRef.current?.abort("Stopped"); cancelRef.current = (() => { const c = new AbortController(); c.cancel = (m) => c.abort(m); c.token = c.signal; return c; })(); setIsChecking(false); setIsToolRunning(false); openSnackBar(); handleSnackMessage("Check stopped!", "danger", "text-white"); };
 
   const start = async () => {
     const domains = [...new Set(input.split(/[\n,;]+/).map(d => d.trim().replace(/^https?:\/\//, "").replace(/\/$/, "")).filter(Boolean))];
     if (!domains.length) { openSnackBar(); handleSnackMessage("Please enter domain names.", "danger", "text-white"); return; }
-    setIsChecking(true); setIsToolRunning(true); stopRef.current = false; cancelRef.current = axios.CancelToken.source();
+    setIsChecking(true); setIsToolRunning(true); stopRef.current = false; cancelRef.current = (() => { const c = new AbortController(); c.cancel = (m) => c.abort(m); c.token = c.signal; return c; })();
     setData([]); setStats(DEF); setProgress({ current: 0, total: domains.length });
     const results = [];
     for (const [i, domain] of domains.entries()) {
       if (stopRef.current) break;
       setProgress({ current: i + 1, total: domains.length });
       try {
-        const res = await axios.post("/api/get_domain", { domain }, { cancelToken: cancelRef.current.token });
+        const res = await axios.post("/api/get_domain", { domain }, { signal: cancelRef.current.signal });
         results.push({ domain, registrar: res.data?.registrar || "N/A", created: res.data?.created || "N/A", expires: res.data?.expires || "N/A", status: res.data?.status || "N/A", owner: res.data?.owner || "N/A" });
         setData([...results]); updStats(results);
       } catch (_) { results.push({ domain, registrar: "N/A", created: "N/A", expires: "N/A", status: "Error", owner: "N/A" }); setData([...results]); }

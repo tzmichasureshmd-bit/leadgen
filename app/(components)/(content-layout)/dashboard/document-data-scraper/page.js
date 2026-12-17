@@ -24,7 +24,7 @@ export default function DocumentDataScraper() {
   const { openSuccessPop, openSnackBar, handleSnackMessage, setIsToolRunning, yt_links } = SE();
   const cancelRef = useRef(null);
   const stopRef = useRef(false);
-  useEffect(() => { cancelRef.current = axios.CancelToken.source(); return () => cancelRef.current?.cancel?.("unmount"); }, []);
+  useEffect(() => { cancelRef.current = (() => { const c = new AbortController(); c.cancel = (m) => c.abort(m); c.token = c.signal; return c; })(); return () => cancelRef.current?.abort?.("unmount"); }, []);
   const [stats, setStats] = useState(DEF);
   const [data, setData] = useState([]);
   const [input, setInput] = useState("");
@@ -33,19 +33,19 @@ export default function DocumentDataScraper() {
 
   const updStats = d => setStats([{ ...DEF[0], text: d.length }, { ...DEF[1], text: d.filter(r => r.emails?.length).length }, { ...DEF[2], text: d.filter(r => r.phones?.length).length }]);
 
-  const stop = () => { stopRef.current = true; cancelRef.current?.cancel("Stopped"); cancelRef.current = axios.CancelToken.source(); setIsProcessing(false); setIsToolRunning(false); openSnackBar(); handleSnackMessage("Processing stopped!", "danger", "text-white"); };
+  const stop = () => { stopRef.current = true; cancelRef.current?.abort("Stopped"); cancelRef.current = (() => { const c = new AbortController(); c.cancel = (m) => c.abort(m); c.token = c.signal; return c; })(); setIsProcessing(false); setIsToolRunning(false); openSnackBar(); handleSnackMessage("Processing stopped!", "danger", "text-white"); };
 
   const start = async () => {
     const urls = [...new Set(input.split(/[\n,;]+/).map(u => u.trim()).filter(u => u.startsWith("http")))];
     if (!urls.length) { openSnackBar(); handleSnackMessage("Please enter document URLs (PDF, DOC, etc.).", "danger", "text-white"); return; }
-    setIsProcessing(true); setIsToolRunning(true); stopRef.current = false; cancelRef.current = axios.CancelToken.source();
+    setIsProcessing(true); setIsToolRunning(true); stopRef.current = false; cancelRef.current = (() => { const c = new AbortController(); c.cancel = (m) => c.abort(m); c.token = c.signal; return c; })();
     setData([]); setStats(DEF); setProgress({ current: 0, total: urls.length });
     const results = [];
     for (const [i, url] of urls.entries()) {
       if (stopRef.current) break;
       setProgress({ current: i + 1, total: urls.length });
       try {
-        const res = await axios.post("/api/process_pdf", { url }, { cancelToken: cancelRef.current.token });
+        const res = await axios.post("/api/process_pdf", { url }, { signal: cancelRef.current.signal });
         results.push({ url, emails: res.data?.emails || [], phones: res.data?.phones || [], emailsStr: (res.data?.emails || []).join(", ") || "N/A", phonesStr: (res.data?.phones || []).join(", ") || "N/A", textPreview: (res.data?.text || "").slice(0, 200) || "N/A" });
         setData([...results]); updStats(results);
       } catch (_) { results.push({ url, emails: [], phones: [], emailsStr: "N/A", phonesStr: "N/A", textPreview: "Failed to process" }); setData([...results]); }

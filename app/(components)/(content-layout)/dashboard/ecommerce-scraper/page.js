@@ -29,7 +29,7 @@ export default function EcommerceScraper() {
   const { isActivated, localUser, openSuccessPop, openSnackBar, handleSnackMessage, waitForInternetConnection, save_locally, saveData, fetchWhoAm, openBrowser, setIsToolRunning, queryLimitAmount, chunkArray, yt_links, isHistory, fetchLocalReminders, followUpRowData, assigning, fetch_json } = SE();
   const cancelRef = useRef(null);
   const stopRef = useRef(false);
-  useEffect(() => { cancelRef.current = axios.CancelToken.source(); fetchLocalReminders("ecommerce_scraper"); return () => cancelRef.current?.cancel?.("unmount"); }, []);
+  useEffect(() => { cancelRef.current = (() => { const c = new AbortController(); c.cancel = (m) => c.abort(m); c.token = c.signal; return c; })(); fetchLocalReminders("ecommerce_scraper"); return () => cancelRef.current?.abort?.("unmount"); }, []);
   const [stats, setStats] = useState(DEF);
   const [data, setData] = useState([]);
   const [queries, setQueries] = useState([]);
@@ -49,10 +49,10 @@ export default function EcommerceScraper() {
     setQueries(p => [...p, { keyword: kw, platform: platform.value }]);
     setForm({ keyword: "" });
   };
-  const stop = () => { stopRef.current = true; cancelRef.current?.cancel("Stopped"); cancelRef.current = axios.CancelToken.source(); setIsScraping(false); setIsToolRunning(false); openSnackBar(); handleSnackMessage("Process stopped!", "danger", "text-white"); };
+  const stop = () => { stopRef.current = true; cancelRef.current?.abort("Stopped"); cancelRef.current = (() => { const c = new AbortController(); c.cancel = (m) => c.abort(m); c.token = c.signal; return c; })(); setIsScraping(false); setIsToolRunning(false); openSnackBar(); handleSnackMessage("Process stopped!", "danger", "text-white"); };
   const start = async () => {
     if (!queries.length) { openSnackBar(); handleSnackMessage("Please add queries.", "danger", "text-white"); return; }
-    setIsScraping(true); setIsToolRunning(true); stopRef.current = false; cancelRef.current = axios.CancelToken.source(); setData([]); setStats(DEF);
+    setIsScraping(true); setIsToolRunning(true); stopRef.current = false; cancelRef.current = (() => { const c = new AbortController(); c.cancel = (m) => c.abort(m); c.token = c.signal; return c; })(); setData([]); setStats(DEF);
     if (!await fetchWhoAm()) { setIsScraping(false); setIsToolRunning(false); return; }
     await openBrowser();
     let all = [];
@@ -62,13 +62,13 @@ export default function EcommerceScraper() {
       await waitForInternetConnection();
       const plt = PLATFORMS.find(p => p.value === q.platform) || PLATFORMS[0];
       try {
-        const res = await axios.post(plt.api, { keyword: q.keyword, validate: !!isActivated }, { cancelToken: cancelRef.current.token });
+        const res = await axios.post(plt.api, { keyword: q.keyword, validate: !!isActivated }, { signal: cancelRef.current.signal });
         const raw = res.data?.data || res.data || [];
         const rows = raw.map(r => ({ title: r.title || r.name || "N/A", price: r.price || "N/A", rating: r.rating || "N/A", reviews: r.reviews || "N/A", seller: r.seller || r.company || "N/A", url: r.product_url || r.url || "N/A", platform: plt.label, phone: r.phone || "N/A", email: r.email || "N/A", website: r.website || "N/A", whatsapp: "N/A", keyword: q.keyword }));
         all = [...all, ...rows]; setData([...all]); updStats(all);
         await save_locally(rows, q.keyword, "ecommerce_data");
         if (!isActivated && all.length >= 20) { stop(); break; }
-      } catch (e) { if (!axios.isCancel(e)) console.log(e); }
+      } catch (e) { if (!(e?.name === "AbortError" || e?.code === "ERR_CANCELED")) console.log(e); }
     }
     if (all.length) { openSuccessPop(); saveData(all, "ecommerce_data"); } else { openSnackBar(); handleSnackMessage("No data found!", "danger", "text-white"); }
     setIsScraping(false); setIsToolRunning(false); setProgress({ index: 0, query: "" });

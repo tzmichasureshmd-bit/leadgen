@@ -21,7 +21,7 @@ export default function BusinessDirectoryScraper() {
   const { isActivated, localUser, openSuccessPop, openSnackBar, handleSnackMessage, waitForInternetConnection, save_locally, saveData, fetchWhoAm, openBrowser, setIsToolRunning, chunkArray, extractNumbersFromText, yt_links, isHistory, fetchLocalReminders, followUpRowData, assigning, fetch_json } = SE();
   const cancelRef = useRef(null);
   const stopRef = useRef(false);
-  useEffect(() => { cancelRef.current = axios.CancelToken.source(); fetchLocalReminders("business_directory_scraper"); return () => cancelRef.current?.cancel?.("unmount"); }, []);
+  useEffect(() => { cancelRef.current = (() => { const c = new AbortController(); c.cancel = (m) => c.abort(m); c.token = c.signal; return c; })(); fetchLocalReminders("business_directory_scraper"); return () => cancelRef.current?.abort?.("unmount"); }, []);
   const [stats, setStats] = useState(DEF);
   const [data, setData] = useState([]);
   const [urlText, setUrlText] = useState("");
@@ -32,18 +32,18 @@ export default function BusinessDirectoryScraper() {
   const [historyOptions, setHistoryOptions] = useState([]);
   useEffect(() => { if (isHistory) fetch_json("directory_data").then(setHistoryOptions); }, [isHistory]);
   const updStats = d => setStats([{ ...DEF[0], text: d.length }, { ...DEF[1], text: d.filter(r => r.website !== "N/A").length }, { ...DEF[2], text: d.filter(r => r.email !== "N/A").length }, { ...DEF[3], text: d.filter(r => r.phone !== "N/A").length }]);
-  const stop = () => { stopRef.current = true; cancelRef.current?.cancel("Stopped"); cancelRef.current = axios.CancelToken.source(); setIsScraping(false); setIsFindingWA(false); setIsToolRunning(false); openSnackBar(); handleSnackMessage("Process stopped!", "danger", "text-white"); };
+  const stop = () => { stopRef.current = true; cancelRef.current?.abort("Stopped"); cancelRef.current = (() => { const c = new AbortController(); c.cancel = (m) => c.abort(m); c.token = c.signal; return c; })(); setIsScraping(false); setIsFindingWA(false); setIsToolRunning(false); openSnackBar(); handleSnackMessage("Process stopped!", "danger", "text-white"); };
   const start = async () => {
     const urls = urlText.split(",").map(u => u.trim()).filter(Boolean);
     if (!urls.length) { openSnackBar(); handleSnackMessage("Please enter directory URLs.", "danger", "text-white"); return; }
-    setIsScraping(true); setIsToolRunning(true); stopRef.current = false; cancelRef.current = axios.CancelToken.source(); setData([]); setStats(DEF); setWaFound(0);
+    setIsScraping(true); setIsToolRunning(true); stopRef.current = false; cancelRef.current = (() => { const c = new AbortController(); c.cancel = (m) => c.abort(m); c.token = c.signal; return c; })(); setData([]); setStats(DEF); setWaFound(0);
     if (!await fetchWhoAm()) { setIsScraping(false); setIsToolRunning(false); return; }
     let all = [];
     for (const url of urls) {
       if (stopRef.current) break;
       await waitForInternetConnection();
       try {
-        const res = await axios.post("/api/business_directory_scraper", { url, checkValidate: !!isActivated }, { cancelToken: cancelRef.current.token });
+        const res = await axios.post("/api/business_directory_scraper", { url, checkValidate: !!isActivated }, { signal: cancelRef.current.signal });
         const r = res.data;
         if (r?.url) {
           const row = { title: r.title || "N/A", website: r.url, email: r.emails?.[0] || "N/A", phone: r.phones?.[0] || "N/A", description: r.description || "N/A", keywords: r.keywords || "N/A", socialLinks: r.socialMediaLinks?.map(s => s.url).join(", ") || "N/A", whatsapp: "N/A", keyword: url, city: "N/A" };
@@ -51,7 +51,7 @@ export default function BusinessDirectoryScraper() {
           await save_locally([row], url, "directory_data");
         }
         if (!isActivated && all.length >= 20) { stop(); break; }
-      } catch (e) { if (!axios.isCancel(e)) console.log(e); }
+      } catch (e) { if (!(e?.name === "AbortError" || e?.code === "ERR_CANCELED")) console.log(e); }
     }
     if (all.length) { openSuccessPop(); saveData(all, "directory_data"); } else { openSnackBar(); handleSnackMessage("No data found!", "danger", "text-white"); }
     setIsScraping(false); setIsToolRunning(false);
@@ -59,12 +59,12 @@ export default function BusinessDirectoryScraper() {
   const checkWhatsapp = async () => {
     const noWA = data.filter(r => r.phone !== "N/A" && r.whatsapp === "N/A");
     if (!noWA.length) { openSnackBar(); handleSnackMessage("No phone numbers!", "danger", "text-white"); return; }
-    setIsFindingWA(true); cancelRef.current = axios.CancelToken.source();
+    setIsFindingWA(true); cancelRef.current = (() => { const c = new AbortController(); c.cancel = (m) => c.abort(m); c.token = c.signal; return c; })();
     const chunks = chunkArray([...new Set(noWA.map(r => r.phone))], 500);
     let found = 0;
     for (const chunk of chunks) {
       if (stopRef.current) break;
-      try { const res = await axios.post("/api/check_whatsapp_api", { numbers: chunk, countryCode: localUser?.countryCode }, { cancelToken: cancelRef.current.token }); const wa = res.data.whatsapp_numbers || []; found += wa.length; setWaFound(found); setData(p => p.map(r => wa.includes(r.phone) ? { ...r, whatsapp: r.phone } : r)); } catch (_) {}
+      try { const res = await axios.post("/api/check_whatsapp_api", { numbers: chunk, countryCode: localUser?.countryCode }, { signal: cancelRef.current.signal }); const wa = res.data.whatsapp_numbers || []; found += wa.length; setWaFound(found); setData(p => p.map(r => wa.includes(r.phone) ? { ...r, whatsapp: r.phone } : r)); } catch (_) {}
     }
     setIsFindingWA(false); openSnackBar(); handleSnackMessage(found ? `${found} WhatsApp users found!` : "No WhatsApp users found.", found ? "white" : "danger", found ? "text-success" : "text-white");
   };

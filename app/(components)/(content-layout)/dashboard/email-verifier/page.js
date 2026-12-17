@@ -24,7 +24,7 @@ export default function EmailVerifier() {
   const { isActivated, openSuccessPop, openSnackBar, handleSnackMessage, setIsToolRunning, yt_links } = SE();
   const cancelRef = useRef(null);
   const stopRef = useRef(false);
-  useEffect(() => { cancelRef.current = axios.CancelToken.source(); return () => cancelRef.current?.cancel?.("unmount"); }, []);
+  useEffect(() => { cancelRef.current = (() => { const c = new AbortController(); c.cancel = (m) => c.abort(m); c.token = c.signal; return c; })(); return () => cancelRef.current?.abort?.("unmount"); }, []);
   const [stats, setStats] = useState(DEF);
   const [data, setData] = useState([]);
   const [input, setInput] = useState("");
@@ -38,20 +38,20 @@ export default function EmailVerifier() {
     { ...DEF[2], text: d.filter(r => !r.valid).length },
   ]);
 
-  const stop = () => { stopRef.current = true; cancelRef.current?.cancel("Stopped"); cancelRef.current = axios.CancelToken.source(); setIsVerifying(false); setIsToolRunning(false); openSnackBar(); handleSnackMessage("Verification stopped!", "danger", "text-white"); };
+  const stop = () => { stopRef.current = true; cancelRef.current?.abort("Stopped"); cancelRef.current = (() => { const c = new AbortController(); c.cancel = (m) => c.abort(m); c.token = c.signal; return c; })(); setIsVerifying(false); setIsToolRunning(false); openSnackBar(); handleSnackMessage("Verification stopped!", "danger", "text-white"); };
 
   const start = async () => {
     const emails = [...new Set(input.split(/[\n,;]+/).map(e => e.trim()).filter(e => e.includes("@")))];
     if (!emails.length) { openSnackBar(); handleSnackMessage("Please enter valid email addresses.", "danger", "text-white"); return; }
     setIsVerifying(true); setIsToolRunning(true); stopRef.current = false;
-    cancelRef.current = axios.CancelToken.source();
+    cancelRef.current = (() => { const c = new AbortController(); c.cancel = (m) => c.abort(m); c.token = c.signal; return c; })();
     setData([]); setStats(DEF); setProgress({ current: 0, total: emails.length });
     const results = [];
     for (const [i, email] of emails.entries()) {
       if (stopRef.current) break;
       setProgress({ current: i + 1, total: emails.length });
       try {
-        const res = await axios.post("/api/validate_email", { email }, { cancelToken: cancelRef.current.token });
+        const res = await axios.post("/api/validate_email", { email }, { signal: cancelRef.current.signal });
         const r = { email, valid: res.data?.valid || false, status: res.data?.valid ? "Valid" : "Invalid", reason: res.data?.reason || "N/A" };
         results.push(r); setData([...results]); updStats(results);
       } catch (_) { results.push({ email, valid: false, status: "Error", reason: "Verification failed" }); setData([...results]); }

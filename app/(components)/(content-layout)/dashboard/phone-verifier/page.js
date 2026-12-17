@@ -24,7 +24,7 @@ export default function PhoneVerifier() {
   const { openSuccessPop, openSnackBar, handleSnackMessage, setIsToolRunning, localUser, yt_links } = SE();
   const cancelRef = useRef(null);
   const stopRef = useRef(false);
-  useEffect(() => { cancelRef.current = axios.CancelToken.source(); return () => cancelRef.current?.cancel?.("unmount"); }, []);
+  useEffect(() => { cancelRef.current = (() => { const c = new AbortController(); c.cancel = (m) => c.abort(m); c.token = c.signal; return c; })(); return () => cancelRef.current?.abort?.("unmount"); }, []);
   const [stats, setStats] = useState(DEF);
   const [data, setData] = useState([]);
   const [input, setInput] = useState("");
@@ -33,19 +33,19 @@ export default function PhoneVerifier() {
 
   const updStats = d => setStats([{ ...DEF[0], text: d.length }, { ...DEF[1], text: d.filter(r => r.valid).length }, { ...DEF[2], text: d.filter(r => !r.valid).length }]);
 
-  const stop = () => { stopRef.current = true; cancelRef.current?.cancel("Stopped"); cancelRef.current = axios.CancelToken.source(); setIsVerifying(false); setIsToolRunning(false); openSnackBar(); handleSnackMessage("Verification stopped!", "danger", "text-white"); };
+  const stop = () => { stopRef.current = true; cancelRef.current?.abort("Stopped"); cancelRef.current = (() => { const c = new AbortController(); c.cancel = (m) => c.abort(m); c.token = c.signal; return c; })(); setIsVerifying(false); setIsToolRunning(false); openSnackBar(); handleSnackMessage("Verification stopped!", "danger", "text-white"); };
 
   const start = async () => {
     const phones = [...new Set(input.split(/[\n,;]+/).map(p => p.trim().replace(/\D/g, "")).filter(p => p.length >= 7))];
     if (!phones.length) { openSnackBar(); handleSnackMessage("Please enter valid phone numbers.", "danger", "text-white"); return; }
-    setIsVerifying(true); setIsToolRunning(true); stopRef.current = false; cancelRef.current = axios.CancelToken.source();
+    setIsVerifying(true); setIsToolRunning(true); stopRef.current = false; cancelRef.current = (() => { const c = new AbortController(); c.cancel = (m) => c.abort(m); c.token = c.signal; return c; })();
     setData([]); setStats(DEF); setProgress({ current: 0, total: phones.length });
     const results = [];
     for (const [i, phone] of phones.entries()) {
       if (stopRef.current) break;
       setProgress({ current: i + 1, total: phones.length });
       try {
-        const res = await axios.post("/api/validate_phone", { phone, countryCode: localUser?.countryCode, countryISO: localUser?.countryISO }, { cancelToken: cancelRef.current.token });
+        const res = await axios.post("/api/validate_phone", { phone, countryCode: localUser?.countryCode, countryISO: localUser?.countryISO }, { signal: cancelRef.current.signal });
         results.push({ phone, valid: res.data?.valid || false, country: res.data?.country || "N/A", carrier: res.data?.carrier || "N/A", type: res.data?.type || "N/A" });
         setData([...results]); updStats(results);
       } catch (_) { results.push({ phone, valid: false, country: "N/A", carrier: "N/A", type: "Error" }); setData([...results]); }

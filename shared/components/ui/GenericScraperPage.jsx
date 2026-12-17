@@ -35,8 +35,10 @@ export default function GenericScraperPage({
   const cancelRef = useRef(null);
   const stopRef = useRef(false);
 
+  const newController = () => typeof AbortController !== "undefined" ? new AbortController() : null;
+
   useEffect(() => {
-    cancelRef.current = new AbortController();
+    cancelRef.current = newController();
     return () => cancelRef.current?.abort?.("unmount");
   }, []);
 
@@ -79,7 +81,7 @@ export default function GenericScraperPage({
   const stop = () => {
     stopRef.current = true;
     cancelRef.current?.abort("Stopped");
-    cancelRef.current = new AbortController();
+    cancelRef.current = newController();
     setIsScraping(false); setIsExtracting(false); setIsFindingWA(false); setIsToolRunning(false);
     openSnackBar(); handleSnackMessage("Process stopped!", "danger", "text-white");
   };
@@ -88,7 +90,7 @@ export default function GenericScraperPage({
     const hasInput = urlMode ? urlText.trim() : queries.length > 0;
     if (!hasInput) { openSnackBar(); handleSnackMessage("Please add queries.", "danger", "text-white"); return; }
     setIsScraping(true); setIsToolRunning(true); stopRef.current = false;
-    cancelRef.current = new AbortController();
+    cancelRef.current = newController();
     setData([]); setStats(DEF); setWaFound(0);
     if (!await fetchWhoAm()) { setIsScraping(false); setIsToolRunning(false); return; }
     await openBrowser();
@@ -118,7 +120,7 @@ export default function GenericScraperPage({
   const checkWhatsapp = async () => {
     const noWA = data.filter(r => r.phone !== "N/A" && r.whatsapp === "N/A");
     if (!noWA.length) { openSnackBar(); handleSnackMessage("No phone numbers!", "danger", "text-white"); return; }
-    setIsFindingWA(true); cancelRef.current = new AbortController();
+    setIsFindingWA(true); cancelRef.current = newController();
     const phones = [...new Set(noWA.map(r => r.phone))];
     const chunks = chunkArray(phones, 500);
     let found = 0;
@@ -186,19 +188,17 @@ export default function GenericScraperPage({
               {!urlMode && <QueryBox queries={queries} onRemove={i => setQueries(p => p.filter((_, idx) => idx !== i))} onClearAll={() => setQueries([])} disabled={isScraping} />}
               <div className="col-span-12 flex flex-wrap gap-2 items-center mt-2">
                 {!urlMode && (
-                  <button type="button" onClick={addQuery}
-                    className={`ti-btn ti-btn-outline !border-indigo-500 text-indigo-500 ${form.city ? "bg-indigo-500 text-white" : "hover:text-white hover:bg-indigo-500"} hover:!border-indigo-500`}>
+                  <button type="button" onClick={addQuery} className="ti-btn ti-btn-outline">
                     Add
                   </button>
                 )}
                 {(isScraping || isExtracting) && (
-                  <button type="button" onClick={stop} className="ti-btn ti-btn-outline !border-indigo-500 bg-indigo-500 text-white flex items-center gap-2">
+                  <button type="button" onClick={stop} className="ti-btn ti-btn-danger flex items-center gap-2">
                     <div className="ti-spinner w-4 h-4" role="status" /> Stop
                   </button>
                 )}
                 {!isScraping && !isExtracting && (
-                  <button type="button" onClick={start}
-                    className={`ti-btn ti-btn-outline !border-indigo-500 text-indigo-500 ${(queries.length || urlMode) ? "text-white bg-indigo-500" : "hover:text-white hover:bg-indigo-500"} hover:!border-indigo-500`}>
+                  <button type="button" onClick={start} className="ti-btn ti-btn-primary">
                     Start
                   </button>
                 )}
@@ -221,13 +221,13 @@ export default function GenericScraperPage({
                 <h5 className="box-title my-auto">
                   {isScraping && !data.length
                     ? <span className="flex items-center gap-2"><div className="ti-spinner w-5 h-5 text-primary" role="status" /> Processing...</span>
-                    : <span>Records <b className="text-indigo-500">{data.length}</b></span>
+                    : <span>Records <b className="text-primary">{data.length}</b></span>
                   }
                 </h5>
                 {data.length > 0 && (
                   <div className="flex items-center flex-wrap gap-2">
                     <WhatsAppFinderBtn isScraping={isScraping} totalFound={waFound} isFinding={isFindingWA} stopScraping={stop} checkWhatsapp={checkWhatsapp} />
-                    <button onClick={() => setShowDownload(true)} className="ti-btn ti-btn-outline !border-indigo-500 bg-indigo-500 text-white hover:bg-indigo-600 flex items-center gap-1">
+                    <button onClick={() => setShowDownload(true)} className="ti-btn ti-btn-primary flex items-center gap-1">
                       <i className="ri-download-2-fill" /> Download
                     </button>
                   </div>

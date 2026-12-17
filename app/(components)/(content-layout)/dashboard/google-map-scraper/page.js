@@ -32,9 +32,9 @@ export default function GoogleMapScraper() {
   const stopRef = useRef(false);
 
   useEffect(() => {
-    cancelRef.current = axios.CancelToken.source();
+    cancelRef.current = (() => { const c = new AbortController(); c.cancel = (m) => c.abort(m); c.token = c.signal; return c; })();
     fetchLocalReminders("google_map_scraper");
-    return () => cancelRef.current?.cancel?.("unmount");
+    return () => cancelRef.current?.abort?.("unmount");
   }, []);
 
   const [stats, setStats] = useState(DEF);
@@ -101,8 +101,8 @@ export default function GoogleMapScraper() {
 
   const stop = () => {
     stopRef.current = true;
-    cancelRef.current?.cancel("Stopped");
-    cancelRef.current = axios.CancelToken.source();
+    cancelRef.current?.abort("Stopped");
+    cancelRef.current = (() => { const c = new AbortController(); c.cancel = (m) => c.abort(m); c.token = c.signal; return c; })();
     setIsScraping(false); setIsExtracting(false); setIsFindingWA(false); setIsToolRunning(false);
     openSnackBar(); handleSnackMessage("Process stopped!", "danger", "text-white");
   };
@@ -110,7 +110,7 @@ export default function GoogleMapScraper() {
   const start = async () => {
     if (!queries.length) { openSnackBar(); handleSnackMessage("Please add queries first.", "danger", "text-white"); return; }
     setIsScraping(true); setIsToolRunning(true); stopRef.current = false;
-    cancelRef.current = axios.CancelToken.source();
+    cancelRef.current = (() => { const c = new AbortController(); c.cancel = (m) => c.abort(m); c.token = c.signal; return c; })();
     setData([]); setStats(DEF); setWaFound(0);
     if (!await fetchWhoAm()) { setIsScraping(false); setIsToolRunning(false); return; }
     const browser = await openBrowser("https://www.google.com/maps");
@@ -127,7 +127,7 @@ export default function GoogleMapScraper() {
           deepExtractor: deepExtract, pincode: isNaN(q.city) ? "N/A" : q.city,
           city: isNaN(q.targeted_city) ? q.targeted_city : "N/A",
           country: localUser?.country, isActivated, queryLen: queries.length,
-        }, { cancelToken: cancelRef.current.token });
+        }, { signal: cancelRef.current.signal });
         const raw = res.data?.data || [];
         if (raw.length) {
           const rows = raw.flatMap(r => transformRow(r));
@@ -138,7 +138,7 @@ export default function GoogleMapScraper() {
           if (unique.filter(r => r.phone !== "N/A").length) saveData(unique, "map_data");
           if (!isActivated && all.length >= 20) { stop(); break; }
         }
-      } catch (e) { if (!axios.isCancel(e)) console.log(e); }
+      } catch (e) { if (!(e?.name === "AbortError" || e?.code === "ERR_CANCELED")) console.log(e); }
     }
     if (all.length) openSuccessPop();
     else { openSnackBar(); handleSnackMessage("No data found!", "danger", "text-white"); }
@@ -156,14 +156,14 @@ export default function GoogleMapScraper() {
   const checkWhatsapp = async () => {
     const noWA = data.filter(r => r.phone !== "N/A" && r.whatsapp === "N/A");
     if (!noWA.length) { openSnackBar(); handleSnackMessage("No phone numbers!", "danger", "text-white"); return; }
-    setIsFindingWA(true); cancelRef.current = axios.CancelToken.source();
+    setIsFindingWA(true); cancelRef.current = (() => { const c = new AbortController(); c.cancel = (m) => c.abort(m); c.token = c.signal; return c; })();
     const phones = [...new Set(noWA.map(r => r.phone))];
     const chunks = chunkArray(phones, 500);
     let found = 0;
     for (const chunk of chunks) {
       if (stopRef.current) break;
       try {
-        const res = await axios.post("/api/check_whatsapp_api", { numbers: chunk, countryCode: localUser?.countryCode }, { cancelToken: cancelRef.current.token });
+        const res = await axios.post("/api/check_whatsapp_api", { numbers: chunk, countryCode: localUser?.countryCode }, { signal: cancelRef.current.signal });
         const wa = res.data.whatsapp_numbers || [];
         found += wa.length; setWaFound(found);
         setData(p => p.map(r => wa.includes(r.phone) ? { ...r, whatsapp: r.phone } : r));

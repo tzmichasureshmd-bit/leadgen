@@ -12,68 +12,95 @@ function getPageName(pathname) {
     .split("-").map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(" ");
 }
 
-export default function Header({ collapsed, setCollapsed }) {
+export default function Header({ collapsed, setCollapsed, mobileOpen, setMobileOpen }) {
   const { localUser, handleSignOut } = SE();
   const pathname = usePathname();
   const page = getPageName(pathname);
   const [dropOpen, setDropOpen] = useState(false);
   const dropRef = useRef(null);
+  const isMobile = typeof window !== "undefined" && window.innerWidth <= 1024;
 
   useEffect(() => {
-    const h = (e) => { if (dropRef.current && !dropRef.current.contains(e.target)) setDropOpen(false); };
+    const h = (e) => {
+      if (dropRef.current && !dropRef.current.contains(e.target)) setDropOpen(false);
+    };
     document.addEventListener("mousedown", h);
     return () => document.removeEventListener("mousedown", h);
   }, []);
 
-  const initials = (localUser?.name || "U").split(" ").map(w => w[0]).join("").slice(0, 2).toUpperCase();
+  const initials = (localUser?.name || "U")
+    .split(" ").map(w => w[0]).join("").slice(0, 2).toUpperCase();
+
+  const handleToggle = () => {
+    if (window.innerWidth <= 1024) {
+      setMobileOpen?.(v => !v);
+    } else {
+      setCollapsed(v => !v);
+    }
+  };
 
   return (
     <header className="eg-header">
-      <div className="eg-header-inner">
-        {/* Left */}
-        <div className="eg-header-left">
-          <button className="eg-toggle" onClick={() => setCollapsed(v => !v)} title="Toggle sidebar">
-            <i className={collapsed ? "ri-menu-unfold-line" : "ri-menu-fold-line"} />
-          </button>
-          <div className="eg-breadcrumb">
-            <span>Dashboard</span>
-            <i className="ri-arrow-right-s-line eg-breadcrumb-sep" />
-            <span className="eg-breadcrumb-cur">{page}</span>
-          </div>
-        </div>
 
-        {/* Right */}
-        <div className="eg-header-right">
-          <button className="eg-hbtn" title="Notifications">
-            <i className="ri-notification-3-line" />
-            <span className="eg-notif-dot" />
-          </button>
+      {/* Left */}
+      <div className="eg-header-left">
+        <button
+          className="eg-toggle"
+          onClick={handleToggle}
+          title="Toggle sidebar"
+        >
+          <i className={collapsed ? "ri-menu-unfold-line" : "ri-menu-fold-line"} />
+        </button>
 
-          <div className="eg-dropdown" ref={dropRef}>
-            <button className="eg-user-btn" onClick={() => setDropOpen(v => !v)}>
-              <div className="eg-avatar">{initials}</div>
-              <div className="eg-user-info">
-                <p className="eg-user-name">{localUser?.name || "User"}</p>
-                <p className="eg-user-email">{localUser?.email}</p>
-              </div>
-              <i className="ri-arrow-down-s-line eg-user-arrow" />
-            </button>
+        <nav className="eg-breadcrumb">
+          <span>Dashboard</span>
+          <i className="ri-arrow-right-s-line eg-breadcrumb-sep" />
+          <span className="eg-breadcrumb-cur">{page}</span>
+        </nav>
+      </div>
 
-            <div className={`eg-dropdown-menu${dropOpen ? "" : " hidden"}`}>
-              <div className="eg-dropdown-header">
-                <p className="eg-user-name">{localUser?.name}</p>
-                <p className="eg-user-email">{localUser?.email}</p>
-              </div>
-              <Link href="/dashboard/profile" className="eg-dropdown-item" onClick={() => setDropOpen(false)}>
-                <i className="ri-user-line" /> Profile
-              </Link>
-              <div className="eg-dropdown-divider" />
-              <button onClick={() => { setDropOpen(false); handleSignOut(); }} className="eg-dropdown-item danger">
-                <i className="ri-logout-box-line" /> Sign Out
-              </button>
+      {/* Right */}
+      <div className="eg-header-right">
+
+        {/* Notifications */}
+        <button className="eg-hbtn" title="Notifications">
+          <i className="ri-notification-3-line" />
+          <span className="eg-notif-dot" />
+        </button>
+
+        {/* User dropdown */}
+        <div className="eg-dropdown" ref={dropRef}>
+          <button className="eg-user-btn" onClick={() => setDropOpen(v => !v)}>
+            <div className="eg-avatar">{initials}</div>
+            <div className="eg-user-info">
+              <p className="eg-user-name">{localUser?.name || "User"}</p>
+              <p className="eg-user-email">{localUser?.email}</p>
             </div>
+            <i className="ri-arrow-down-s-line eg-user-arrow" />
+          </button>
+
+          <div className={`eg-dropdown-menu${dropOpen ? "" : " hidden"}`}>
+            <div className="eg-dropdown-header">
+              <p className="eg-user-name">{localUser?.name}</p>
+              <p className="eg-user-email">{localUser?.email}</p>
+            </div>
+            <Link
+              href="/dashboard/profile"
+              className="eg-dropdown-item"
+              onClick={() => setDropOpen(false)}
+            >
+              <i className="ri-user-line" /> Profile
+            </Link>
+            <div className="eg-dropdown-divider" />
+            <button
+              onClick={() => { setDropOpen(false); handleSignOut(); }}
+              className="eg-dropdown-item danger"
+            >
+              <i className="ri-logout-box-line" /> Sign Out
+            </button>
           </div>
         </div>
+
       </div>
     </header>
   );

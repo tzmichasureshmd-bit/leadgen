@@ -24,11 +24,23 @@ function GlobalModals() {
 
 export default function ContentLayout({ children }) {
   const [collapsed, setCollapsed] = useState(false);
+  const [mobileOpen, setMobileOpen] = useState(false);
+
   return (
     <div className="eg-shell">
-      <Sidebar collapsed={collapsed} setCollapsed={setCollapsed} />
-      <div className={`eg-main${collapsed ? " collapsed" : ""}`}>
-        <Header collapsed={collapsed} setCollapsed={setCollapsed} />
+      <Sidebar
+        collapsed={collapsed}
+        setCollapsed={setCollapsed}
+        mobileOpen={mobileOpen}
+        setMobileOpen={setMobileOpen}
+      />
+      <div className={`eg-workspace${collapsed ? " collapsed" : ""}`}>
+        <Header
+          collapsed={collapsed}
+          setCollapsed={setCollapsed}
+          mobileOpen={mobileOpen}
+          setMobileOpen={setMobileOpen}
+        />
         <div className="eg-content">
           {children}
         </div>

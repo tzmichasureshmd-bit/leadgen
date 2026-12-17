@@ -21,7 +21,7 @@ export default function VerifiedDomains() {
   const { openSuccessPop, openSnackBar, handleSnackMessage, setIsToolRunning, yt_links } = SE();
   const cancelRef = useRef(null);
   const stopRef = useRef(false);
-  useEffect(() => { cancelRef.current = axios.CancelToken.source(); return () => cancelRef.current?.cancel?.("unmount"); }, []);
+  useEffect(() => { cancelRef.current = (() => { const c = new AbortController(); c.cancel = (m) => c.abort(m); c.token = c.signal; return c; })(); return () => cancelRef.current?.abort?.("unmount"); }, []);
   const [stats, setStats] = useState(DEF);
   const [data, setData] = useState([]);
   const [input, setInput] = useState("");
@@ -30,19 +30,19 @@ export default function VerifiedDomains() {
 
   const updStats = d => setStats([{ ...DEF[0], text: d.length }, { ...DEF[1], text: d.filter(r => r.status === "Live").length }, { ...DEF[2], text: d.filter(r => r.status !== "Live").length }]);
 
-  const stop = () => { stopRef.current = true; cancelRef.current?.cancel("Stopped"); cancelRef.current = axios.CancelToken.source(); setIsChecking(false); setIsToolRunning(false); openSnackBar(); handleSnackMessage("Check stopped!", "danger", "text-white"); };
+  const stop = () => { stopRef.current = true; cancelRef.current?.abort("Stopped"); cancelRef.current = (() => { const c = new AbortController(); c.cancel = (m) => c.abort(m); c.token = c.signal; return c; })(); setIsChecking(false); setIsToolRunning(false); openSnackBar(); handleSnackMessage("Check stopped!", "danger", "text-white"); };
 
   const start = async () => {
     const domains = [...new Set(input.split(/[\n,;]+/).map(d => d.trim().replace(/^https?:\/\//, "").replace(/\/$/, "")).filter(Boolean))];
     if (!domains.length) { openSnackBar(); handleSnackMessage("Please enter domain names.", "danger", "text-white"); return; }
-    setIsChecking(true); setIsToolRunning(true); stopRef.current = false; cancelRef.current = axios.CancelToken.source();
+    setIsChecking(true); setIsToolRunning(true); stopRef.current = false; cancelRef.current = (() => { const c = new AbortController(); c.cancel = (m) => c.abort(m); c.token = c.signal; return c; })();
     setData([]); setStats(DEF); setProgress({ current: 0, total: domains.length });
     const results = [];
     for (const [i, domain] of domains.entries()) {
       if (stopRef.current) break;
       setProgress({ current: i + 1, total: domains.length });
       try {
-        const res = await axios.post("/api/check_website", { url: `https://${domain}` }, { cancelToken: cancelRef.current.token });
+        const res = await axios.post("/api/check_website", { url: `https://${domain}` }, { signal: cancelRef.current.signal });
         results.push({ domain, status: res.data?.live ? "Live" : "Dead", ip: res.data?.ip || "N/A", server: res.data?.server || "N/A", responseTime: res.data?.responseTime ? `${res.data.responseTime}ms` : "N/A" });
         setData([...results]); updStats(results);
       } catch (_) { results.push({ domain, status: "Dead", ip: "N/A", server: "N/A", responseTime: "N/A" }); setData([...results]); }
