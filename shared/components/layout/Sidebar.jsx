@@ -1,9 +1,8 @@
 "use client";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState } from "react";
-import { menuItems } from "@/shared/data/menuItems";
 import { SE } from "@/shared/context/AppContext";
+import { menuItems } from "@/shared/data/menuItems";
 
 export default function Sidebar({ collapsed, setCollapsed }) {
   const pathname = usePathname();
@@ -44,20 +43,11 @@ export default function Sidebar({ collapsed, setCollapsed }) {
 
       {/* Footer */}
       <div className="eg-sidebar-footer">
-        <Link
-          href="/dashboard/profile"
-          title={collapsed ? "Profile" : undefined}
-          className="eg-nav-item"
-        >
+        <Link href="/dashboard/profile" title={collapsed ? "Profile" : undefined} className="eg-nav-item">
           <i className="ri-user-settings-line eg-nav-icon" />
           <span className="eg-nav-text">Profile</span>
         </Link>
-        <button
-          onClick={handleSignOut}
-          title={collapsed ? "Sign Out" : undefined}
-          className="eg-nav-item"
-          style={{ color: "#EF6461" }}
-        >
+        <button onClick={handleSignOut} title={collapsed ? "Sign Out" : undefined} className="eg-nav-item eg-nav-signout">
           <i className="ri-logout-box-line eg-nav-icon" />
           <span className="eg-nav-text">Sign Out</span>
         </button>

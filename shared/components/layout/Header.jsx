@@ -50,31 +50,27 @@ export default function Header({ collapsed, setCollapsed }) {
           </button>
 
           <div className="eg-dropdown" ref={dropRef}>
-            <button
-              onClick={() => setDropOpen(v => !v)}
-              style={{ display: "flex", alignItems: "center", gap: 8, padding: "4px 6px", borderRadius: 8, border: "none", background: "transparent", cursor: "pointer" }}
-            >
+            <button className="eg-user-btn" onClick={() => setDropOpen(v => !v)}>
               <div className="eg-avatar">{initials}</div>
-              <div className="hidden md:block" style={{ textAlign: "left" }}>
-                <p style={{ fontSize: 12, fontWeight: 600, color: "#F0F5F1", lineHeight: 1.2 }}>{localUser?.name || "User"}</p>
-                <p style={{ fontSize: 11, color: "#72877A", maxWidth: 110, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{localUser?.email}</p>
+              <div className="eg-user-info">
+                <p className="eg-user-name">{localUser?.name || "User"}</p>
+                <p className="eg-user-email">{localUser?.email}</p>
               </div>
-              <i className="ri-arrow-down-s-line" style={{ color: "#72877A", fontSize: 14 }} />
+              <i className="ri-arrow-down-s-line eg-user-arrow" />
             </button>
 
-            <div className={`eg-dropdown-menu${dropOpen ? "" : " hidden"}`} style={{ minWidth: 200 }}>
-              <div style={{ padding: "8px 12px 8px", borderBottom: "1px solid #34443A", marginBottom: 4 }}>
-                <p style={{ fontSize: 12, fontWeight: 600, color: "#F0F5F1" }}>{localUser?.name}</p>
-                <p style={{ fontSize: 11, color: "#72877A" }}>{localUser?.email}</p>
+            <div className={`eg-dropdown-menu${dropOpen ? "" : " hidden"}`}>
+              <div className="eg-dropdown-header">
+                <p className="eg-user-name">{localUser?.name}</p>
+                <p className="eg-user-email">{localUser?.email}</p>
               </div>
               <Link href="/dashboard/profile" className="eg-dropdown-item" onClick={() => setDropOpen(false)}>
                 <i className="ri-user-line" /> Profile
               </Link>
-              <div style={{ borderTop: "1px solid #34443A", marginTop: 4, paddingTop: 4 }}>
-                <button onClick={() => { setDropOpen(false); handleSignOut(); }} className="eg-dropdown-item danger">
-                  <i className="ri-logout-box-line" /> Sign Out
-                </button>
-              </div>
+              <div className="eg-dropdown-divider" />
+              <button onClick={() => { setDropOpen(false); handleSignOut(); }} className="eg-dropdown-item danger">
+                <i className="ri-logout-box-line" /> Sign Out
+              </button>
             </div>
           </div>
         </div>
