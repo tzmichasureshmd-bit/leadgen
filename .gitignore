@@ -1,8 +1,8 @@
 # Dependencies
 node_modules/
 
-# Next.js build cache only
-.next/cache/
+# Next.js build output
+.next/
 out/
 
 # Environment variables

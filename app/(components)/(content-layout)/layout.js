@@ -1,5 +1,6 @@
 "use client";
 export const dynamic = "force-dynamic";
+import { useState } from "react";
 import Sidebar from "@/shared/components/layout/Sidebar";
 import Header from "@/shared/components/layout/Header";
 import { SnackBar } from "@/shared/components/ui/index";
@@ -22,15 +23,14 @@ function GlobalModals() {
 }
 
 export default function ContentLayout({ children }) {
+  const [collapsed, setCollapsed] = useState(false);
   return (
-    <div className="page">
-      <Sidebar />
-      <div className="main-content app-content">
-        <Header />
-        <div className="container-fluid">
-          <div className="main-content-inner">
-            {children}
-          </div>
+    <div className="eg-shell">
+      <Sidebar collapsed={collapsed} setCollapsed={setCollapsed} />
+      <div className={`eg-main${collapsed ? " collapsed" : ""}`}>
+        <Header collapsed={collapsed} setCollapsed={setCollapsed} />
+        <div className="eg-content">
+          {children}
         </div>
       </div>
       <GlobalModals />

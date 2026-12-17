@@ -1,3 +1,4 @@
+import "./globals.css";
 import { AppProvider } from "@/shared/context/AppContext";
 import "react-toastify/dist/ReactToastify.css";
 import { ToastContainer } from "react-toastify";
@@ -11,8 +12,7 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
-        <link rel="stylesheet" href="/assets/css/style.css" />
-        <link rel="stylesheet" href="/assets/css/tzmicha.css" />
+        <link rel="icon" href="/favicon.ico" sizes="any" />
         <link rel="stylesheet" href="/assets/iconfonts/RemixIcons/fonts/remixicon.css" />
         <link rel="stylesheet" href="/assets/iconfonts/tabler-icons/webfont/tabler-icons.min.css" />
       </head>

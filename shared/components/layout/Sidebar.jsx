@@ -1,43 +1,66 @@
 "use client";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useState } from "react";
 import { menuItems } from "@/shared/data/menuItems";
+import { SE } from "@/shared/context/AppContext";
 
-export default function Sidebar() {
+export default function Sidebar({ collapsed, setCollapsed }) {
   const pathname = usePathname();
+  const { handleSignOut } = SE();
+
   return (
-    <aside className="app-sidebar sticky top-0 h-screen overflow-y-auto" id="sidebar">
-      <div className="main-sidebar-header">
-        <Link href="/dashboard/home" className="header-logo flex items-center gap-2 p-4">
-          <div className="w-8 h-8 bg-gradient-to-br from-indigo-500 to-purple-600 rounded-lg flex items-center justify-center">
-            <i className="ri-radar-line text-white text-sm" />
-          </div>
-          <span className="font-bold text-primary text-lg">Tzmicha</span>
-        </Link>
+    <aside className={`eg-sidebar${collapsed ? " collapsed" : ""}`}>
+      {/* Logo */}
+      <div className="eg-sidebar-logo">
+        <div className="eg-logo-icon">
+          <i className="ri-radar-line" />
+        </div>
+        <span className="eg-logo-text">Tzmicha</span>
       </div>
-      <div className="main-sidebar" id="sidebar-scroll">
-        <nav className="main-menu-container nav nav-pills flex-column sub-open">
-          <ul className="main-menu">
-            {menuItems.map(({ group, items }) => (
-              <li key={group} className="slide__category">
-                <span className="category-name">{group}</span>
-                {items.map(item => {
-                  const active = pathname === item.href;
-                  return (
-                    <ul key={item.href}>
-                      <li className={`slide ${active ? "active" : ""}`}>
-                        <Link href={item.href} scroll={false} className={`side-menu__item ${active ? "active" : ""}`}>
-                          <i className={`${item.icon} side-menu__icon`} />
-                          <span className="side-menu__label">{item.title}</span>
-                        </Link>
-                      </li>
-                    </ul>
-                  );
-                })}
-              </li>
-            ))}
-          </ul>
-        </nav>
+
+      {/* Nav */}
+      <div className="eg-sidebar-scroll">
+        {menuItems.map(({ group, items }) => (
+          <div key={group} className="eg-nav-group">
+            <div className="eg-nav-label">{group}</div>
+            {items.map(item => {
+              const active = pathname === item.href;
+              return (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  title={collapsed ? item.title : undefined}
+                  className={`eg-nav-item${active ? " active" : ""}`}
+                >
+                  <i className={`${item.icon} eg-nav-icon`} />
+                  <span className="eg-nav-text">{item.title}</span>
+                </Link>
+              );
+            })}
+          </div>
+        ))}
+      </div>
+
+      {/* Footer */}
+      <div className="eg-sidebar-footer">
+        <Link
+          href="/dashboard/profile"
+          title={collapsed ? "Profile" : undefined}
+          className="eg-nav-item"
+        >
+          <i className="ri-user-settings-line eg-nav-icon" />
+          <span className="eg-nav-text">Profile</span>
+        </Link>
+        <button
+          onClick={handleSignOut}
+          title={collapsed ? "Sign Out" : undefined}
+          className="eg-nav-item"
+          style={{ color: "#EF6461" }}
+        >
+          <i className="ri-logout-box-line eg-nav-icon" />
+          <span className="eg-nav-text">Sign Out</span>
+        </button>
       </div>
     </aside>
   );

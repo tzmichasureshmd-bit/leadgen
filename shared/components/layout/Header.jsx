@@ -1,50 +1,80 @@
 "use client";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { useState, useRef, useEffect } from "react";
 import { SE } from "@/shared/context/AppContext";
 
-export default function Header() {
-  const { localUser, handleSignOut, darkMode, setDarkMode } = SE();
+function getPageName(pathname) {
+  if (!pathname) return "Home";
+  const parts = pathname.replace(/^\/dashboard\/?/, "").split("/").filter(Boolean);
+  if (!parts.length) return "Home";
+  return parts[parts.length - 1]
+    .split("-").map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(" ");
+}
+
+export default function Header({ collapsed, setCollapsed }) {
+  const { localUser, handleSignOut } = SE();
+  const pathname = usePathname();
+  const page = getPageName(pathname);
+  const [dropOpen, setDropOpen] = useState(false);
+  const dropRef = useRef(null);
+
+  useEffect(() => {
+    const h = (e) => { if (dropRef.current && !dropRef.current.contains(e.target)) setDropOpen(false); };
+    document.addEventListener("mousedown", h);
+    return () => document.removeEventListener("mousedown", h);
+  }, []);
+
+  const initials = (localUser?.name || "U").split(" ").map(w => w[0]).join("").slice(0, 2).toUpperCase();
+
   return (
-    <header className="app-header sticky top-0 z-[48]">
-      <div className="main-header-container container-fluid">
-        <div className="header-content-left">
-          <div className="header-element md:px-[0.325rem]">
-            <button className="sidemenu-toggle animated-arrow hor-toggle horizontal-navtoggle inline-flex items-center" type="button">
-              <span />
-            </button>
+    <header className="eg-header">
+      <div className="eg-header-inner">
+        {/* Left */}
+        <div className="eg-header-left">
+          <button className="eg-toggle" onClick={() => setCollapsed(v => !v)} title="Toggle sidebar">
+            <i className={collapsed ? "ri-menu-unfold-line" : "ri-menu-fold-line"} />
+          </button>
+          <div className="eg-breadcrumb">
+            <span>Dashboard</span>
+            <i className="ri-arrow-right-s-line eg-breadcrumb-sep" />
+            <span className="eg-breadcrumb-cur">{page}</span>
           </div>
         </div>
-        <div className="header-content-right">
-          <div className="header-element">
-            <button type="button" onClick={() => { setDarkMode(!darkMode); document.documentElement.classList.toggle("dark"); }}
-              className="flex items-center justify-center w-8 h-8 rounded-full hover:bg-gray-100 dark:hover:bg-white/10">
-              <i className={`${darkMode ? "ri-sun-line" : "ri-moon-line"} text-lg`} />
+
+        {/* Right */}
+        <div className="eg-header-right">
+          <button className="eg-hbtn" title="Notifications">
+            <i className="ri-notification-3-line" />
+            <span className="eg-notif-dot" />
+          </button>
+
+          <div className="eg-dropdown" ref={dropRef}>
+            <button
+              onClick={() => setDropOpen(v => !v)}
+              style={{ display: "flex", alignItems: "center", gap: 8, padding: "4px 6px", borderRadius: 8, border: "none", background: "transparent", cursor: "pointer" }}
+            >
+              <div className="eg-avatar">{initials}</div>
+              <div className="hidden md:block" style={{ textAlign: "left" }}>
+                <p style={{ fontSize: 12, fontWeight: 600, color: "#F0F5F1", lineHeight: 1.2 }}>{localUser?.name || "User"}</p>
+                <p style={{ fontSize: 11, color: "#72877A", maxWidth: 110, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{localUser?.email}</p>
+              </div>
+              <i className="ri-arrow-down-s-line" style={{ color: "#72877A", fontSize: 14 }} />
             </button>
-          </div>
-          <div className="header-element">
-            <div className="hs-dropdown ti-dropdown">
-              <button type="button" className="hs-dropdown-toggle ti-dropdown-toggle flex items-center gap-2 px-2">
-                <div className="w-8 h-8 rounded-full bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center">
-                  <i className="ri-user-line text-white text-sm" />
-                </div>
-                <div className="hidden md:block text-left">
-                  <p className="text-sm font-semibold text-gray-800 dark:text-white leading-none">{localUser?.name || "User"}</p>
-                  <p className="text-xs text-gray-400 truncate max-w-[120px]">{localUser?.email}</p>
-                </div>
-                <i className="ri-arrow-down-s-line text-gray-400" />
-              </button>
-              <ul className="hs-dropdown-menu ti-dropdown-menu hidden min-w-[160px]">
-                <li>
-                  <Link href="/dashboard/profile" className="ti-dropdown-item flex items-center gap-2">
-                    <i className="ri-user-line" /> Profile
-                  </Link>
-                </li>
-                <li className="border-t border-gray-100 dark:border-white/10 mt-1 pt-1">
-                  <button onClick={handleSignOut} className="ti-dropdown-item flex items-center gap-2 w-full text-left text-red-500 hover:text-red-600">
-                    <i className="ri-logout-box-line" /> Sign Out
-                  </button>
-                </li>
-              </ul>
+
+            <div className={`eg-dropdown-menu${dropOpen ? "" : " hidden"}`} style={{ minWidth: 200 }}>
+              <div style={{ padding: "8px 12px 8px", borderBottom: "1px solid #34443A", marginBottom: 4 }}>
+                <p style={{ fontSize: 12, fontWeight: 600, color: "#F0F5F1" }}>{localUser?.name}</p>
+                <p style={{ fontSize: 11, color: "#72877A" }}>{localUser?.email}</p>
+              </div>
+              <Link href="/dashboard/profile" className="eg-dropdown-item" onClick={() => setDropOpen(false)}>
+                <i className="ri-user-line" /> Profile
+              </Link>
+              <div style={{ borderTop: "1px solid #34443A", marginTop: 4, paddingTop: 4 }}>
+                <button onClick={() => { setDropOpen(false); handleSignOut(); }} className="eg-dropdown-item danger">
+                  <i className="ri-logout-box-line" /> Sign Out
+                </button>
+              </div>
             </div>
           </div>
         </div>

@@ -6,7 +6,18 @@ import Cookies from "js-cookie";
 import axios from "@/shared/lib/axios";
 import { SE } from "@/shared/context/AppContext";
 
-function LoginForm() {
+const TOOLS = [
+  ["ri-map-2-line", "Google Maps Scraper"],
+  ["ri-store-2-line", "JustDial Scraper"],
+  ["ri-building-line", "IndiaMart Scraper"],
+  ["ri-mail-line", "Email Scraper"],
+  ["ri-whatsapp-line", "WhatsApp Verifier"],
+  ["ri-search-line", "Search Engine Scraper"],
+  ["ri-phone-line", "Phone Verifier"],
+  ["ri-government-line", "GST Lookup"],
+];
+
+export default function LoginPage() {
   const router = useRouter();
   const { updateLoginStatement, handleSignOut } = SE();
   const [form, setForm] = useState({ email: "", password: "" });
@@ -15,9 +26,7 @@ function LoginForm() {
   const [errMsg, setErrMsg] = useState("");
   const [alreadyIn, setAlreadyIn] = useState(false);
 
-  useEffect(() => {
-    if (Cookies.get("authToken")) setAlreadyIn(true);
-  }, []);
+  useEffect(() => { if (Cookies.get("authToken")) setAlreadyIn(true); }, []);
 
   const onChange = e => setForm(p => ({ ...p, [e.target.name]: e.target.value }));
 
@@ -41,114 +50,127 @@ function LoginForm() {
     } finally { setLoading(false); }
   };
 
-  if (alreadyIn) {
-    return (
-      <div className="flex flex-col items-center justify-center gap-6 p-10 bg-gradient-to-br from-indigo-50 to-purple-50 rounded-2xl shadow-lg max-w-md w-full mx-auto">
-        <div className="relative">
-          <i className="ri-checkbox-circle-fill text-8xl text-indigo-400" />
-          <div className="absolute inset-0 bg-indigo-200 opacity-30 rounded-full animate-ping" />
-        </div>
-        <h2 className="text-3xl font-bold text-gray-700">Already Logged In</h2>
-        <p className="text-gray-500 text-center">You are already signed in to your account.</p>
-        <Link href="/dashboard/home" className="w-full py-3 px-5 inline-flex justify-center items-center gap-2 rounded-xl font-semibold bg-gradient-to-r from-indigo-500 to-purple-600 text-white hover:from-indigo-600 hover:to-purple-700 transition-all text-base shadow-md">
-          <i className="ri-dashboard-line" /> Go to Dashboard
-        </Link>
-      </div>
-    );
-  }
-
   return (
-    <div className="w-full max-w-md mx-auto">
-      <div className="bg-white dark:bg-bodybg rounded-2xl shadow-[0_20px_60px_rgba(0,0,0,0.1)] p-8">
-        <div className="text-center mb-8">
-          <div className="w-16 h-16 bg-gradient-to-br from-indigo-500 to-purple-600 rounded-2xl flex items-center justify-center mx-auto mb-4 shadow-lg">
-            <i className="ri-radar-line text-white text-2xl" />
-          </div>
-          <h1 className="text-2xl font-bold text-gray-800 dark:text-white">Tzmicha IT Solutions</h1>
-          <p className="text-sm text-gray-500 mt-1">Lead Generation Tool v2.0 — Sign In</p>
-        </div>
-
-        {errMsg && (
-          <div className="mb-5 p-3 bg-red-50 border border-red-200 rounded-xl text-sm text-red-600 flex items-center gap-2">
-            <i className="ri-error-warning-line text-lg" /> {errMsg}
-          </div>
-        )}
-
-        <form onSubmit={onSubmit} className="space-y-4">
-          <div>
-            <label className="block text-sm font-medium text-gray-700 dark:text-white mb-1.5">Email Address</label>
-            <div className="relative">
-              <i className="ri-mail-line absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" />
-              <input type="email" name="email" value={form.email} onChange={onChange} required placeholder="admin@tzmicha.com"
-                className="pl-9 pr-4 py-2.5 block w-full border border-gray-200 rounded-xl text-sm focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200 dark:bg-bgdark dark:border-white/10 dark:text-white/70 transition-all" />
+    <div style={{ minHeight: "100vh", display: "flex", background: "#171E1B" }}>
+      {/* Left panel */}
+      <div style={{
+        flex: "0 0 48%", background: "#26332D",
+        borderRight: "1px solid #34443A",
+        display: "flex", flexDirection: "column",
+        alignItems: "center", justifyContent: "center",
+        padding: 48, position: "relative", overflow: "hidden"
+      }} className="login-panel-left">
+        <div style={{ position: "absolute", top: -80, right: -80, width: 280, height: 280, background: "#39BD8308", borderRadius: "50%" }} />
+        <div style={{ position: "absolute", bottom: -100, left: -60, width: 220, height: 220, background: "#16865C08", borderRadius: "50%" }} />
+        <div style={{ position: "relative", zIndex: 1, width: "100%", maxWidth: 380 }}>
+          <div style={{ display: "flex", alignItems: "center", gap: 12, marginBottom: 32 }}>
+            <div style={{ width: 48, height: 48, background: "linear-gradient(135deg,#16865C,#39BD83)", borderRadius: 14, display: "flex", alignItems: "center", justifyContent: "center" }}>
+              <i className="ri-radar-line" style={{ color: "#fff", fontSize: 24 }} />
+            </div>
+            <div>
+              <h1 style={{ fontSize: 20, fontWeight: 700, color: "#F0F5F1" }}>Tzmicha LeadGen</h1>
+              <p style={{ fontSize: 12, color: "#72877A" }}>v2.0 — Enterprise Platform</p>
             </div>
           </div>
-          <div>
-            <label className="block text-sm font-medium text-gray-700 dark:text-white mb-1.5">Password</label>
-            <div className="relative">
-              <i className="ri-lock-line absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" />
-              <input type={showPass ? "text" : "password"} name="password" value={form.password} onChange={onChange} required placeholder="Enter your password"
-                className="pl-9 pr-10 py-2.5 block w-full border border-gray-200 rounded-xl text-sm focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200 dark:bg-bodybg dark:border-white/10 dark:text-white/70 transition-all" />
-              <button type="button" onClick={() => setShowPass(!showPass)} className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600">
-                <i className={showPass ? "ri-eye-line" : "ri-eye-off-line"} />
-              </button>
-            </div>
+
+          <h2 style={{ fontSize: 26, fontWeight: 700, color: "#F0F5F1", marginBottom: 8 }}>
+            Generate Leads at Scale
+          </h2>
+          <p style={{ fontSize: 14, color: "#72877A", marginBottom: 28, lineHeight: 1.6 }}>
+            Access 46+ scraping tools, verifiers, and CRM features to power your B2B sales pipeline.
+          </p>
+
+          <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 8 }}>
+            {TOOLS.map(([icon, label]) => (
+              <div key={label} style={{
+                display: "flex", alignItems: "center", gap: 8,
+                background: "#202A24", border: "1px solid #34443A",
+                borderRadius: 8, padding: "9px 12px"
+              }}>
+                <i className={icon} style={{ color: "#39BD83", fontSize: 15, flexShrink: 0 }} />
+                <span style={{ fontSize: 12, color: "#C4E9D4", fontWeight: 500 }}>{label}</span>
+              </div>
+            ))}
           </div>
-          <button type="submit" disabled={loading}
-            className={`w-full py-3 px-4 inline-flex justify-center items-center gap-2 rounded-xl font-semibold bg-gradient-to-r from-indigo-500 to-purple-600 text-white hover:from-indigo-600 hover:to-purple-700 focus:outline-none transition-all text-sm shadow-md mt-2 ${loading ? "opacity-70 cursor-not-allowed" : ""}`}>
-            {loading ? (
-              <><div className="ti-spinner w-4 h-4" role="status" /><span>Signing in...</span></>
-            ) : (
-              <><i className="ri-login-box-line" /><span>Sign In</span></>
-            )}
-          </button>
-        </form>
 
-        <p className="mt-6 text-center text-xs text-gray-400">
-          Need help? <a href="mailto:admin@tzmichasolutions.com" className="text-indigo-500 hover:underline">admin@tzmichasolutions.com</a>
-        </p>
+          <div style={{ marginTop: 24, padding: "12px 16px", background: "#202A24", border: "1px solid #34443A", borderRadius: 8, display: "flex", alignItems: "center", gap: 10 }}>
+            <i className="ri-shield-check-line" style={{ color: "#39BD83", fontSize: 18 }} />
+            <p style={{ fontSize: 12, color: "#72877A" }}>
+              <span style={{ color: "#C4E9D4", fontWeight: 600 }}>46+ Tools</span> · 90+ API Endpoints · Real-time Scraping
+            </p>
+          </div>
+        </div>
       </div>
-    </div>
-  );
-}
 
-export default function LoginPage() {
-  return (
-    <html>
-      <body>
-        <div className="min-h-screen grid grid-cols-12">
-          <div className="hidden lg:flex lg:col-span-6 bg-gradient-to-br from-indigo-600 via-purple-600 to-pink-500 relative overflow-hidden">
-            <div className="absolute inset-0 flex flex-col items-center justify-center p-12 text-white z-10">
-              <div className="mb-10 text-center">
-                <div className="w-20 h-20 bg-white/20 rounded-3xl flex items-center justify-center mb-6 mx-auto backdrop-blur-sm border border-white/30">
-                  <i className="ri-radar-line text-white text-4xl" />
+      {/* Right panel */}
+      <div style={{ flex: 1, display: "flex", alignItems: "center", justifyContent: "center", padding: 24 }}>
+        <div style={{ width: "100%", maxWidth: 400 }}>
+          {alreadyIn ? (
+            <div style={{ textAlign: "center" }}>
+              <div style={{ width: 64, height: 64, background: "#16865C22", borderRadius: "50%", display: "flex", alignItems: "center", justifyContent: "center", margin: "0 auto 16px" }}>
+                <i className="ri-checkbox-circle-fill" style={{ color: "#39BD83", fontSize: 32 }} />
+              </div>
+              <h2 style={{ fontSize: 20, fontWeight: 700, color: "#F0F5F1", marginBottom: 8 }}>Already Logged In</h2>
+              <p style={{ fontSize: 13, color: "#72877A", marginBottom: 20 }}>You are already signed in.</p>
+              <Link href="/dashboard/home" className="eg-btn eg-btn-primary eg-btn-lg" style={{ width: "100%", justifyContent: "center" }}>
+                <i className="ri-dashboard-line" /> Go to Dashboard
+              </Link>
+            </div>
+          ) : (
+            <>
+              <div style={{ marginBottom: 28 }}>
+                <h2 style={{ fontSize: 24, fontWeight: 700, color: "#F0F5F1", marginBottom: 4 }}>Welcome back</h2>
+                <p style={{ fontSize: 13, color: "#72877A" }}>Sign in to your account to continue</p>
+              </div>
+
+              {errMsg && (
+                <div style={{ marginBottom: 16, padding: "10px 14px", background: "#EF646122", border: "1px solid #EF646144", borderRadius: 8, fontSize: 13, color: "#F87171", display: "flex", alignItems: "center", gap: 8 }}>
+                  <i className="ri-error-warning-line" /> {errMsg}
                 </div>
-                <h2 className="text-4xl font-bold mb-3">Tzmicha LeadGen</h2>
-                <p className="text-white/80 text-lg">Advanced Lead Generation Platform v2.0</p>
-              </div>
-              <div className="grid grid-cols-2 gap-3 w-full max-w-sm">
-                {[
-                  ["ri-map-2-line","Google Maps"],["ri-store-2-line","JustDial"],
-                  ["ri-building-line","IndiaMart"],["ri-mail-line","Email Scraper"],
-                  ["ri-whatsapp-line","WhatsApp"],["ri-search-line","Search Engine"],
-                  ["ri-facebook-line","Facebook Ads"],["ri-phone-line","Phone Scraper"],
-                ].map(([icon, label]) => (
-                  <div key={label} className="flex items-center gap-3 bg-white/10 rounded-xl p-3 backdrop-blur-sm border border-white/20">
-                    <i className={`${icon} text-xl`} />
-                    <span className="text-sm font-medium">{label}</span>
+              )}
+
+              <form onSubmit={onSubmit} style={{ display: "flex", flexDirection: "column", gap: 16 }}>
+                <div>
+                  <label className="eg-label">Email Address</label>
+                  <div style={{ position: "relative" }}>
+                    <i className="ri-mail-line" style={{ position: "absolute", left: 12, top: "50%", transform: "translateY(-50%)", color: "#72877A", fontSize: 15 }} />
+                    <input type="email" name="email" value={form.email} onChange={onChange} required
+                      placeholder="admin@tzmicha.com" className="eg-input" style={{ paddingLeft: 36 }} />
                   </div>
-                ))}
-              </div>
-              <p className="mt-8 text-white/50 text-sm">46+ Tools · 90+ API Endpoints · Real-time Scraping</p>
-            </div>
-            <div className="absolute -bottom-20 -right-20 w-80 h-80 bg-white/5 rounded-full" />
-            <div className="absolute -top-10 -left-10 w-60 h-60 bg-white/5 rounded-full" />
-          </div>
-          <div className="col-span-12 lg:col-span-6 flex items-center justify-center p-6 bg-gray-50 dark:bg-bodybg">
-            <LoginForm />
-          </div>
+                </div>
+                <div>
+                  <label className="eg-label">Password</label>
+                  <div style={{ position: "relative" }}>
+                    <i className="ri-lock-line" style={{ position: "absolute", left: 12, top: "50%", transform: "translateY(-50%)", color: "#72877A", fontSize: 15 }} />
+                    <input type={showPass ? "text" : "password"} name="password" value={form.password} onChange={onChange} required
+                      placeholder="Enter your password" className="eg-input" style={{ paddingLeft: 36, paddingRight: 40 }} />
+                    <button type="button" onClick={() => setShowPass(!showPass)}
+                      style={{ position: "absolute", right: 12, top: "50%", transform: "translateY(-50%)", background: "none", border: "none", cursor: "pointer", color: "#72877A", fontSize: 16 }}>
+                      <i className={showPass ? "ri-eye-line" : "ri-eye-off-line"} />
+                    </button>
+                  </div>
+                </div>
+                <button type="submit" disabled={loading} className="eg-btn eg-btn-primary eg-btn-lg"
+                  style={{ width: "100%", justifyContent: "center", marginTop: 4 }}>
+                  {loading
+                    ? <><span className="eg-spinner" style={{ width: 16, height: 16 }} /><span>Signing in...</span></>
+                    : <><i className="ri-login-box-line" /><span>Sign In</span></>
+                  }
+                </button>
+              </form>
+
+              <p style={{ marginTop: 20, textAlign: "center", fontSize: 12, color: "#72877A" }}>
+                Need help?{" "}
+                <a href="mailto:admin@tzmichasolutions.com" style={{ color: "#39BD83" }}>admin@tzmichasolutions.com</a>
+              </p>
+            </>
+          )}
         </div>
-      </body>
-    </html>
+      </div>
+
+      <style>{`
+        @media(max-width:1023px){ .login-panel-left{ display:none!important; } }
+      `}</style>
+    </div>
   );
 }
