@@ -12,6 +12,7 @@ export default function RootLayout({ children }) {
     <html lang="en">
       <head>
         <link rel="stylesheet" href="/assets/css/style.css" />
+        <link rel="stylesheet" href="/assets/css/tzmicha.css" />
         <link rel="stylesheet" href="/assets/iconfonts/RemixIcons/remixicon.css" />
         <link rel="stylesheet" href="/assets/iconfonts/tabler-icons/tabler-icons.min.css" />
       </head>
