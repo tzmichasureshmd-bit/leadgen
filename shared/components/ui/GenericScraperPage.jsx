@@ -36,8 +36,8 @@ export default function GenericScraperPage({
   const stopRef = useRef(false);
 
   useEffect(() => {
-    cancelRef.current = axios.CancelToken.source();
-    return () => cancelRef.current?.cancel?.("unmount");
+    cancelRef.current = new AbortController();
+    return () => cancelRef.current?.abort?.("unmount");
   }, []);
 
   const [stats, setStats] = useState(DEF);
@@ -78,8 +78,8 @@ export default function GenericScraperPage({
 
   const stop = () => {
     stopRef.current = true;
-    cancelRef.current?.cancel("Stopped");
-    cancelRef.current = axios.CancelToken.source();
+    cancelRef.current?.abort("Stopped");
+    cancelRef.current = new AbortController();
     setIsScraping(false); setIsExtracting(false); setIsFindingWA(false); setIsToolRunning(false);
     openSnackBar(); handleSnackMessage("Process stopped!", "danger", "text-white");
   };
@@ -88,7 +88,7 @@ export default function GenericScraperPage({
     const hasInput = urlMode ? urlText.trim() : queries.length > 0;
     if (!hasInput) { openSnackBar(); handleSnackMessage("Please add queries.", "danger", "text-white"); return; }
     setIsScraping(true); setIsToolRunning(true); stopRef.current = false;
-    cancelRef.current = axios.CancelToken.source();
+    cancelRef.current = new AbortController();
     setData([]); setStats(DEF); setWaFound(0);
     if (!await fetchWhoAm()) { setIsScraping(false); setIsToolRunning(false); return; }
     await openBrowser();
@@ -100,7 +100,7 @@ export default function GenericScraperPage({
       setProgress({ index: i + 1, query: label });
       await waitForInternetConnection();
       try {
-        const res = await axios.post(apiEndpoint, { ...q, isActivated, country: localUser?.country }, { cancelToken: cancelRef.current.token });
+        const res = await axios.post(apiEndpoint, { ...q, isActivated, country: localUser?.country }, { signal: cancelRef.current.signal });
         const raw = res.data?.data || res.data || [];
         const rows = transformData ? transformData(raw, q) : raw;
         all = [...all, ...rows];
@@ -108,7 +108,7 @@ export default function GenericScraperPage({
         await save_locally(rows, label, folder);
         if (rows.filter(r => r.phone !== "N/A").length) saveData(rows, folder);
         if (!isActivated && all.length >= 20) { stop(); break; }
-      } catch (e) { if (!axios.isCancel(e)) console.log(e); }
+      } catch (e) { if (e?.name !== "AbortError" && e?.message !== "Stopped") console.log(e); }
     }
     if (all.length) openSuccessPop();
     else { openSnackBar(); handleSnackMessage("No data found!", "danger", "text-white"); }
@@ -118,14 +118,14 @@ export default function GenericScraperPage({
   const checkWhatsapp = async () => {
     const noWA = data.filter(r => r.phone !== "N/A" && r.whatsapp === "N/A");
     if (!noWA.length) { openSnackBar(); handleSnackMessage("No phone numbers!", "danger", "text-white"); return; }
-    setIsFindingWA(true); cancelRef.current = axios.CancelToken.source();
+    setIsFindingWA(true); cancelRef.current = new AbortController();
     const phones = [...new Set(noWA.map(r => r.phone))];
     const chunks = chunkArray(phones, 500);
     let found = 0;
     for (const chunk of chunks) {
       if (stopRef.current) break;
       try {
-        const res = await axios.post("/api/check_whatsapp_api", { numbers: chunk, countryCode: localUser?.countryCode }, { cancelToken: cancelRef.current.token });
+        const res = await axios.post("/api/check_whatsapp_api", { numbers: chunk, countryCode: localUser?.countryCode }, { signal: cancelRef.current.signal });
         const wa = res.data.whatsapp_numbers || [];
         found += wa.length; setWaFound(found);
         setData(p => p.map(r => wa.includes(r.phone) ? { ...r, whatsapp: r.phone } : r));
