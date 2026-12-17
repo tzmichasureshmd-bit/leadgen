@@ -9,14 +9,14 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <head>
         <link rel="stylesheet" href="/assets/css/style.css" />
         <link rel="stylesheet" href="/assets/css/tzmicha.css" />
-        <link rel="stylesheet" href="/assets/iconfonts/RemixIcons/remixicon.css" />
-        <link rel="stylesheet" href="/assets/iconfonts/tabler-icons/tabler-icons.min.css" />
+        <link rel="stylesheet" href="/assets/iconfonts/RemixIcons/fonts/remixicon.css" />
+        <link rel="stylesheet" href="/assets/iconfonts/tabler-icons/webfont/tabler-icons.min.css" />
       </head>
-      <body>
+      <body suppressHydrationWarning>
         <AppProvider>
           {children}
           <ToastContainer position="top-right" autoClose={3000} />
