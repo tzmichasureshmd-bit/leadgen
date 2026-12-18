@@ -47,12 +47,12 @@ export function StateSelector({ isRequired = true }) {
 
   return (
     <>
-      <label className="ti-form-select-label flex items-center justify-between">
+      <label className="ti-form-select-label" style={{ display:"flex", alignItems:"center", justifyContent:"space-between" }}>
         <span>Load State {isRequired && <small>(Optional)</small>}</span>
         {selectedCountryState.countryISO
-          ? <span className="font-bold text-xs">{indiaStatesList.length} states</span>
-          : <button onClick={loadStates} disabled={loading} className="text-blue-500 hover:text-blue-600 disabled:opacity-50">
-              <i className={`ri-loop-right-fill text-lg ${loading ? "animate-spin" : ""}`} />
+          ? <span style={{ fontWeight:700, fontSize:11, color:"var(--eg-text-3)" }}>{indiaStatesList.length} states</span>
+          : <button onClick={loadStates} disabled={loading} style={{ color:"var(--eg-primary)", background:"none", border:"none", cursor:"pointer", opacity: loading ? .5 : 1 }}>
+              <i className={`ri-loop-right-fill`} style={{ fontSize:16, display:"inline-block", animation: loading ? "eg-spin .7s linear infinite" : "none" }} />
             </button>
         }
       </label>

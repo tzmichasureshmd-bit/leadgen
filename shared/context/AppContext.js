@@ -1,5 +1,5 @@
 "use client";
-import { createContext, useContext, useState, useCallback } from "react";
+import { createContext, useContext, useState, useCallback, useEffect } from "react";
 import axios from "axios";
 import Cookies from "js-cookie";
 
@@ -11,7 +11,7 @@ export function AppProvider({ children }) {
   const [snackMessage, setSnackMessage] = useState({ message: "", bg: "white", txt: "text-success" });
   const [successPop, setSuccessPop] = useState(false);
   const [isAdOpen, setIsAdOpen] = useState(true);
-  const [darkMode, setDarkMode] = useState(false);
+  const [theme, setThemeState] = useState("dark");
   const [contactNum, setContactNum] = useState(null);
   const [smsNum, setSmsNum] = useState(null);
   const [whatsAppNum, setWhatsAppNum] = useState(null);
@@ -37,6 +37,36 @@ export function AppProvider({ children }) {
   const [versionPop, setVersionPop] = useState(false);
   const [versionDismissed, setVersionDismissed] = useState(false);
   const [versionData, setVersionData] = useState(null);
+
+  // ── Theme init — read from localStorage, sync with DOM ──
+  useEffect(() => {
+    try {
+      const saved = localStorage.getItem("tz-theme") || "dark";
+      setThemeState(saved);
+      document.documentElement.setAttribute("data-theme", saved);
+    } catch (_) {
+      document.documentElement.setAttribute("data-theme", "dark");
+    }
+  }, []);
+
+  const toggleTheme = useCallback(() => {
+    setThemeState(prev => {
+      const next = prev === "dark" ? "light" : "dark";
+      try { localStorage.setItem("tz-theme", next); } catch (_) {}
+      document.documentElement.setAttribute("data-theme", next);
+      return next;
+    });
+  }, []);
+
+  const isDark = theme === "dark";
+  // Legacy darkMode alias
+  const darkMode = isDark;
+  const setDarkMode = useCallback((val) => {
+    const next = val ? "dark" : "light";
+    setThemeState(next);
+    try { localStorage.setItem("tz-theme", next); } catch (_) {}
+    document.documentElement.setAttribute("data-theme", next);
+  }, []);
 
   const resellerContactInfo = { phone: "917067946921", email: "admin@tzmichasolutions.com" };
   const yt_links = { map: "dQw4w9WgXcQ", google: "dQw4w9WgXcQ", email: "dQw4w9WgXcQ", justdial: "dQw4w9WgXcQ", indiamart: "dQw4w9WgXcQ" };
@@ -151,14 +181,15 @@ export function AppProvider({ children }) {
     snackOpen, snackMessage, openSnackBar, closeSnackBar, handleSnackMessage,
     openSnack: snackOpen,
     successPop, openSuccessPop, closeSuccessPop,
-    isAdOpen, setIsAdOpen, darkMode, setDarkMode,
+    isAdOpen, setIsAdOpen,
+    theme, toggleTheme, isDark,
+    darkMode, setDarkMode,
     contactNum, setContactNum, smsNum, setSmsNum,
     whatsAppNum, setWhatsAppNum, sendEmail, setSendEmail,
     limitErr, setLimitErr, followUpRowData, setFollowUpRowData, openFollowUpBox,
     assigning, setAssigning, openAssigningPop,
     isHistory, handleHistoryBox, isLoginBox, setIsLoginBox, openLoginBox,
     isToolRunning, setIsToolRunning, openingBrowser, openBrowser,
-    isActivated, singleModuleUser, activationCode,
     selectedStateName, setSelectedStateName, handleIndiaState,
     selectedCity, setSelectedCity, handleIndiaStateCity,
     cityList, updateStateCityList,

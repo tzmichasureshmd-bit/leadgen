@@ -13,12 +13,11 @@ function getPageName(pathname) {
 }
 
 export default function Header({ collapsed, setCollapsed, mobileOpen, setMobileOpen }) {
-  const { localUser, handleSignOut } = SE();
+  const { localUser, handleSignOut, toggleTheme, isDark, openingBrowser } = SE();
   const pathname = usePathname();
   const page = getPageName(pathname);
   const [dropOpen, setDropOpen] = useState(false);
   const dropRef = useRef(null);
-  const isMobile = typeof window !== "undefined" && window.innerWidth <= 1024;
 
   useEffect(() => {
     const h = (e) => {
@@ -62,6 +61,22 @@ export default function Header({ collapsed, setCollapsed, mobileOpen, setMobileO
       {/* Right */}
       <div className="eg-header-right">
 
+        {/* Browser status indicator */}
+        {openingBrowser && (
+          <span style={{ fontSize: 11, color: "var(--eg-warning)", display: "flex", alignItems: "center", gap: 4 }}>
+            <i className="ri-chrome-line" /> Opening...
+          </span>
+        )}
+
+        {/* Theme toggle */}
+        <button
+          className="eg-hbtn"
+          onClick={toggleTheme}
+          title={isDark ? "Switch to Light Mode" : "Switch to Dark Mode"}
+        >
+          <i className={isDark ? "ri-sun-line" : "ri-moon-line"} />
+        </button>
+
         {/* Notifications */}
         <button className="eg-hbtn" title="Notifications">
           <i className="ri-notification-3-line" />
@@ -91,6 +106,14 @@ export default function Header({ collapsed, setCollapsed, mobileOpen, setMobileO
             >
               <i className="ri-user-line" /> Profile
             </Link>
+            <div className="eg-dropdown-divider" />
+            <button
+              onClick={toggleTheme}
+              className="eg-dropdown-item"
+            >
+              <i className={isDark ? "ri-sun-line" : "ri-moon-line"} />
+              {isDark ? "Light Mode" : "Dark Mode"}
+            </button>
             <div className="eg-dropdown-divider" />
             <button
               onClick={() => { setDropOpen(false); handleSignOut(); }}

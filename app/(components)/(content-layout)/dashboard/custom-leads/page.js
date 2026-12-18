@@ -47,7 +47,12 @@ export default function CustomLeads() {
     catch (_) {}
   };
 
-  const STATUS_COLORS = { New:"bg-blue-100 text-blue-700", Contacted:"bg-yellow-100 text-yellow-700", Converted:"bg-green-100 text-green-700", Lost:"bg-red-100 text-red-700" };
+  const STATUS_STYLES = {
+    New:       { background: "#4387D820", color: "#60A5FA" },
+    Contacted: { background: "#E5A33A20", color: "#E5A33A" },
+    Converted: { background: "var(--eg-accent-dim)", color: "var(--eg-success)" },
+    Lost:      { background: "#DC5B5B20", color: "#F87171" },
+  };
 
   const columns = [
     { field:"name", headerName:"Name", width:180 },
@@ -55,11 +60,14 @@ export default function CustomLeads() {
     { field:"email", headerName:"Email", width:220 },
     { field:"company", headerName:"Company", width:200 },
     { field:"city", headerName:"City", width:150 },
-    { field:"status", headerName:"Status", width:150, renderCell:({row}) => <span className={`px-2 py-1 rounded-full text-xs font-medium ${STATUS_COLORS[row.status] || "bg-gray-100 text-gray-700"}`}>{row.status}</span> },
+    { field:"status", headerName:"Status", width:150, renderCell:({row}) => {
+      const s = STATUS_STYLES[row.status] || { background: "var(--eg-elevated)", color: "var(--eg-text-3)" };
+      return <span style={{ padding: "2px 10px", borderRadius: "999px", fontSize: 11, fontWeight: 600, ...s }}>{row.status}</span>;
+    }},
     { field:"notes", headerName:"Notes", width:250 },
     { field:"created", headerName:"Created", width:150 },
     { field:"actions", headerName:"Actions", width:120, renderCell:({row}) => (
-      <button onClick={() => deleteLead(row.id)} className="text-red-500 hover:text-red-700 text-xs flex items-center gap-1"><i className="ri-delete-bin-line" /> Delete</button>
+      <button onClick={() => deleteLead(row.id)} style={{ color: "var(--eg-error)", background: "none", border: "none", cursor: "pointer", fontSize: 12, display: "flex", alignItems: "center", gap: 4 }}><i className="ri-delete-bin-line" /> Delete</button>
     )},
   ];
 
@@ -71,7 +79,7 @@ export default function CustomLeads() {
         <div className="col-span-12"><div className="box">
           <div className="box-header flex justify-between items-center">
             <h5 className="box-title">Add New Lead</h5>
-            {leads.length > 0 && <button onClick={() => downloadCSV(leads, "custom-leads", HEADERS)} className="ti-btn ti-btn-outline !border-indigo-500 bg-indigo-500 text-white text-sm flex items-center gap-1"><i className="ri-download-2-fill" /> Export All</button>}
+            {leads.length > 0 && <button onClick={() => downloadCSV(leads, "custom-leads", HEADERS)} className="ti-btn ti-btn-primary" style={{ fontSize: 13, display: "flex", alignItems: "center", gap: 4 }}><i className="ri-download-2-fill" /> Export All</button>}
           </div>
           <div className="box-body">
             <form onSubmit={addLead} className="grid grid-cols-12 gap-4">
@@ -101,10 +109,10 @@ export default function CustomLeads() {
         </div></div>
       </div>
       <div className="grid grid-cols-12 mt-4"><div className="col-span-12"><div className="box orders-table">
-        <div className="box-header"><h5 className="box-title">All Leads <b className="text-indigo-500">{leads.length}</b></h5></div>
+        <div className="box-header"><h5 className="box-title">All Leads <b style={{ color: "var(--eg-primary)" }}>{leads.length}</b></h5></div>
         {loading ? <div className="box-body text-center py-8"><div className="ti-spinner w-8 h-8 text-primary mx-auto" role="status" /></div>
           : leads.length > 0 ? <DataTable columns={columns} data={leads} clearData={() => setLeads([])} progressStatus={{}} />
-          : <div className="box-body"><p className="text-center text-gray-400 py-8">No leads yet. Add your first lead above.</p></div>}
+          : <div className="box-body"><p style={{ textAlign: "center", color: "var(--eg-text-3)", padding: "32px 0" }}>No leads yet. Add your first lead above.</p></div>}
       </div></div></div>
       <SuccessModal /><LimitErrorModal />
     </div>

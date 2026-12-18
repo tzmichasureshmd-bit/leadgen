@@ -139,13 +139,13 @@ export default function GenericScraperPage({
 
   const cols = [
     { field:"actions", headerName:"Actions", width:220, renderCell:p => <ActionButtons phone={p.row.phone} email={p.row.email} followUp dataRow={p.row} /> },
-    { field:"website", headerName:"Website", width:150, renderCell:({row}) => row.website !== "N/A" ? <Link href={row.website} target="_blank" className="text-blue-500 hover:underline text-xs">Visit</Link> : <span>N/A</span> },
-    { field:"phone", headerName:"Phone", width:200, renderCell:({row}) => row.whatsapp !== "N/A" ? <span className="font-bold text-green-500 text-xs">+{localUser?.countryCode} {row.phone} <i className="ri-whatsapp-line" /></span> : <span className="text-xs">{row.phone !== "N/A" ? `+${localUser?.countryCode} ${row.phone}` : "N/A"}</span> },
+    { field:"website", headerName:"Website", width:150, renderCell:({row}) => row.website !== "N/A" ? <Link href={row.website} target="_blank" style={{ color:"var(--eg-info)", fontSize:12 }}>Visit</Link> : <span>N/A</span> },
+    { field:"phone", headerName:"Phone", width:200, renderCell:({row}) => row.whatsapp !== "N/A" ? <span style={{ fontWeight:700, color:"var(--eg-success)", fontSize:12 }}>+{localUser?.countryCode} {row.phone} <i className="ri-whatsapp-line" /></span> : <span style={{ fontSize:12 }}>{row.phone !== "N/A" ? `+${localUser?.countryCode} ${row.phone}` : "N/A"}</span> },
     { field:"email", headerName:"Email", width:220 },
     ...extraColumns,
     { field:"address", headerName:"Address", width:280 },
-    { field:"keyword", headerName:"Keyword", width:200, renderCell:({row}) => <span className="capitalize text-xs">{row.keyword}</span> },
-    { field:"city", headerName:"City", width:150, renderCell:({row}) => <span className="capitalize text-xs">{row.city}</span> },
+    { field:"keyword", headerName:"Keyword", width:200, renderCell:({row}) => <span style={{ fontSize:12, textTransform:"capitalize" }}>{row.keyword}</span> },
+    { field:"city", headerName:"City", width:150, renderCell:({row}) => <span style={{ fontSize:12, textTransform:"capitalize" }}>{row.city}</span> },
   ];
 
   return (
@@ -176,35 +176,31 @@ export default function GenericScraperPage({
               </div>
               {showUrlMode && (
                 <div className="col-span-12 my-2">
-                  <div className="flex justify-between items-center mb-1">
-                    <span className="ti-form-select-label mb-0">Total {urlMode ? "URLs" : "Queries"} <b>{urlMode ? urlText.split(",").filter(Boolean).length : queries.length}</b></span>
-                    <button onClick={() => setUrlMode(p => !p)} className="text-blue-500 hover:underline text-sm">
+                  <div style={{ display:"flex", justifyContent:"space-between", alignItems:"center", marginBottom:4 }}>
+                    <span className="ti-form-select-label" style={{ marginBottom:0 }}>Total {urlMode ? "URLs" : "Queries"} <b>{urlMode ? urlText.split(",").filter(Boolean).length : queries.length}</b></span>
+                    <button onClick={() => setUrlMode(p => !p)} style={{ color:"var(--eg-info)", background:"none", border:"none", cursor:"pointer", fontSize:13 }}>
                       {urlMode ? "Switch to Keywords" : "Switch to URLs"}
                     </button>
                   </div>
-                  {urlMode && <textarea className="w-full text-sm border rounded-sm p-2 h-20 resize-y" value={urlText} onChange={e => setUrlText(e.target.value)} placeholder="Paste URLs separated by commas..." />}
+                  {urlMode && <textarea className="ti-form-input" style={{ height:80, resize:"vertical" }} value={urlText} onChange={e => setUrlText(e.target.value)} placeholder="Paste URLs separated by commas..." />}
                 </div>
               )}
               {!urlMode && <QueryBox queries={queries} onRemove={i => setQueries(p => p.filter((_, idx) => idx !== i))} onClearAll={() => setQueries([])} disabled={isScraping} />}
               <div className="col-span-12 flex flex-wrap gap-2 items-center mt-2">
                 {!urlMode && (
-                  <button type="button" onClick={addQuery} className="ti-btn ti-btn-outline">
-                    Add
-                  </button>
+                  <button type="button" onClick={addQuery} className="ti-btn ti-btn-outline">Add</button>
                 )}
                 {(isScraping || isExtracting) && (
-                  <button type="button" onClick={stop} className="ti-btn ti-btn-danger flex items-center gap-2">
-                    <div className="ti-spinner w-4 h-4" role="status" /> Stop
+                  <button type="button" onClick={stop} className="ti-btn ti-btn-danger" style={{ display:"flex", alignItems:"center", gap:6 }}>
+                    <div className="ti-spinner" style={{ width:14, height:14 }} role="status" /> Stop
                   </button>
                 )}
                 {!isScraping && !isExtracting && (
-                  <button type="button" onClick={start} className="ti-btn ti-btn-primary">
-                    Start
-                  </button>
+                  <button type="button" onClick={start} className="ti-btn ti-btn-primary">Start</button>
                 )}
                 {isScraping && progress.index > 0 && (
-                  <p className="py-1 px-2 bg-green-50 border border-green-500 rounded-sm text-green-500 text-sm flex items-center gap-1">
-                    <span className="relative flex h-3 w-3"><span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75" /><span className="relative inline-flex rounded-full h-3 w-3 bg-green-500" /></span>
+                  <p className="scraper-progress">
+                    <span style={{ position:"relative", display:"flex", width:12, height:12 }}><span className="animate-ping" style={{ position:"absolute", inset:0, borderRadius:"50%", background:"var(--eg-primary)", opacity:.75 }} /><span style={{ position:"relative", width:12, height:12, borderRadius:"50%", background:"var(--eg-primary)", display:"inline-block" }} /></span>
                     Processing — <b>{progress.index} {progress.query}...</b>
                   </p>
                 )}
@@ -220,14 +216,14 @@ export default function GenericScraperPage({
               <div className="flex flex-wrap gap-2 justify-between items-center">
                 <h5 className="box-title my-auto">
                   {isScraping && !data.length
-                    ? <span className="flex items-center gap-2"><div className="ti-spinner w-5 h-5 text-primary" role="status" /> Processing...</span>
-                    : <span>Records <b className="text-primary">{data.length}</b></span>
+                    ? <span style={{ display:"flex", alignItems:"center", gap:6 }}><div className="ti-spinner" style={{ width:18, height:18 }} role="status" /> Processing...</span>
+                    : <span>Records <b style={{ color:"var(--eg-primary)" }}>{data.length}</b></span>
                   }
                 </h5>
                 {data.length > 0 && (
                   <div className="flex items-center flex-wrap gap-2">
                     <WhatsAppFinderBtn isScraping={isScraping} totalFound={waFound} isFinding={isFindingWA} stopScraping={stop} checkWhatsapp={checkWhatsapp} />
-                    <button onClick={() => setShowDownload(true)} className="ti-btn ti-btn-primary flex items-center gap-1">
+                    <button onClick={() => setShowDownload(true)} className="ti-btn ti-btn-primary" style={{ display:"flex", alignItems:"center", gap:4, fontSize:13 }}>
                       <i className="ri-download-2-fill" /> Download
                     </button>
                   </div>
@@ -236,7 +232,7 @@ export default function GenericScraperPage({
             </div>
             {data.length > 0
               ? <DataTable columns={cols} data={data} clearData={() => { setData([]); setStats(DEF); }} progressStatus={{ isScraping, isExtracting }} />
-              : <div className="box-body"><p className="text-center text-gray-400 py-8">No data to display. Add queries and click Start.</p></div>
+              : <div className="box-body"><p style={{ textAlign:"center", color:"var(--eg-text-3)", padding:"32px 0" }}>No data to display. Add queries and click Start.</p></div>
             }
           </div>
         </div>

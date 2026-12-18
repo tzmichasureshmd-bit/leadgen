@@ -26,20 +26,20 @@ export default function ProfilePage() {
       <PageHeader currentpage="Profile" activepage="Account" mainpage="Profile" />
       <div className="grid grid-cols-12 gap-6 mt-4">
         <div className="col-span-12 xl:col-span-4">
-          <div className="box text-center p-8">
-            <div className="w-24 h-24 bg-gradient-to-br from-indigo-500 to-purple-600 rounded-full flex items-center justify-center mx-auto mb-4">
-              <i className="ri-user-line text-white text-4xl" />
+          <div className="box" style={{textAlign:"center",padding:32}}>
+            <div style={{width:96,height:96,background:"linear-gradient(135deg,var(--eg-primary),var(--eg-accent))",borderRadius:"50%",display:"flex",alignItems:"center",justifyContent:"center",margin:"0 auto 16px"}}>
+              <i className="ri-user-line" style={{color:"#fff",fontSize:40}} />
             </div>
-            <h3 className="text-xl font-bold text-gray-800 dark:text-white">{localUser?.name || "User"}</h3>
-            <p className="text-gray-500 text-sm">{localUser?.email}</p>
-            <div className="mt-4 flex flex-col gap-2 items-center">
-              <span className={`inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-medium ${user?.purchase_code ? "bg-green-100 text-green-700" : "bg-yellow-100 text-yellow-700"}`}>
+            <h3 style={{fontSize:18,fontWeight:700,color:"var(--eg-text-1)"}}>{localUser?.name || "User"}</h3>
+            <p style={{color:"var(--eg-text-3)",fontSize:13}}>{localUser?.email}</p>
+            <div style={{marginTop:16,display:"flex",flexDirection:"column",gap:8,alignItems:"center"}}>
+              <span style={{display:"inline-flex",alignItems:"center",gap:4,padding:"4px 12px",borderRadius:"var(--r-pill)",fontSize:12,fontWeight:600,background:user?.purchase_code ? "var(--eg-accent-dim)" : "#E5A33A18",color:user?.purchase_code ? "var(--eg-success)" : "var(--eg-warning)"}}>
                 <i className={user?.purchase_code ? "ri-vip-crown-line" : "ri-user-line"} />
                 {user?.purchase_code ? "Pro User" : "Free User"}
               </span>
-              {user?.valid_till && <p className="text-xs text-gray-400">Expires: {user.valid_till.split("T")[0]}</p>}
+              {user?.valid_till && <p style={{fontSize:11,color:"var(--eg-text-3)"}}>Expires: {user.valid_till.split("T")[0]}</p>}
             </div>
-            <button onClick={handleSignOut} className="mt-6 ti-btn ti-btn-danger w-full flex items-center justify-center gap-2">
+            <button onClick={handleSignOut} className="ti-btn ti-btn-danger" style={{marginTop:24,width:"100%",justifyContent:"center"}}>
               <i className="ri-logout-box-line" /> Sign Out
             </button>
           </div>
@@ -48,13 +48,13 @@ export default function ProfilePage() {
           <div className="box">
             <div className="box-header"><h5 className="box-title">Edit Profile</h5></div>
             <div className="box-body">
-              {msg && <div className={`mb-4 p-3 rounded-lg text-sm ${msg.includes("success") ? "bg-green-50 text-green-700 border border-green-200" : "bg-red-50 text-red-700 border border-red-200"}`}>{msg}</div>}
+              {msg && <div style={{marginBottom:16,padding:"10px 14px",borderRadius:"var(--r-sm)",fontSize:13,background:msg.includes("success") ? "var(--eg-accent-dim)" : "#DC5B5B18",color:msg.includes("success") ? "var(--eg-success)" : "var(--eg-error)",border:`1px solid ${msg.includes("success") ? "var(--eg-success)" : "var(--eg-error)"}30`}}>{msg}</div>}
               <form onSubmit={save} className="grid grid-cols-12 gap-4">
                 {[["Name","name","text","ri-user-line"],["Email","email","email","ri-mail-line"],["Phone","phone","tel","ri-phone-line"],["Company","company","text","ri-building-line"]].map(([label,name,type,icon]) => (
                   <div key={name} className="col-span-12 md:col-span-6">
                     <label className="ti-form-select-label">{label}</label>
                     <div className="relative">
-                      <i className={`${icon} absolute left-3 top-1/2 -translate-y-1/2 text-gray-400`} />
+                      <i className={`${icon} absolute left-3 top-1/2 -translate-y-1/2`} style={{color:"var(--eg-text-3)"}} />
                       <input type={type} value={profile[name]} onChange={e => setProfile(p => ({ ...p, [name]: e.target.value }))}
                         className="pl-9 py-2 px-3 ti-form-input w-full" placeholder={`Enter ${label.toLowerCase()}`} />
                     </div>

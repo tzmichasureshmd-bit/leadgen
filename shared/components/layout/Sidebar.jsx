@@ -1,13 +1,15 @@
 "use client";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useCallback } from "react";
+import { useEffect, useCallback, useRef } from "react";
 import { SE } from "@/shared/context/AppContext";
 import { menuItems } from "@/shared/data/menuItems";
 
 export default function Sidebar({ collapsed, setCollapsed, mobileOpen, setMobileOpen }) {
   const pathname = usePathname();
   const { handleSignOut } = SE();
+  const sidebarRef = useRef(null);
+  const didAnimate = useRef(false);
 
   // Auto-close on mobile when route changes
   useEffect(() => {
@@ -21,14 +23,41 @@ export default function Sidebar({ collapsed, setCollapsed, mobileOpen, setMobile
     return () => document.removeEventListener("keydown", h);
   }, [mobileOpen]);
 
+  // GSAP entrance — runs once on mount
+  useEffect(() => {
+    if (didAnimate.current) return;
+    didAnimate.current = true;
+    const el = sidebarRef.current;
+    if (!el) return;
+
+    // Check reduced motion preference
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduced) return;
+
+    import("gsap").then(({ gsap }) => {
+      // Sidebar slide-in
+      gsap.fromTo(el,
+        { x: -20, opacity: 0 },
+        { x: 0, opacity: 1, duration: 0.45, ease: "power2.out" }
+      );
+      // Nav items stagger
+      const items = el.querySelectorAll(".eg-nav-item");
+      gsap.fromTo(items,
+        { x: -12, opacity: 0 },
+        { x: 0, opacity: 1, duration: 0.3, stagger: 0.018, ease: "power1.out", delay: 0.15 }
+      );
+    }).catch(() => {});
+
+    return () => {};
+  }, []);
+
   const handleNavClick = useCallback(() => {
-    // Auto-close on mobile after nav click
     if (window.innerWidth <= 1024) setMobileOpen?.(false);
   }, [setMobileOpen]);
 
   return (
     <>
-      {/* Mobile overlay — click to close */}
+      {/* Mobile overlay */}
       {mobileOpen && (
         <div
           className="eg-sidebar-overlay"
@@ -36,8 +65,10 @@ export default function Sidebar({ collapsed, setCollapsed, mobileOpen, setMobile
         />
       )}
 
-      <aside className={`eg-sidebar${collapsed ? " collapsed" : ""}${mobileOpen ? " mobile-open" : ""}`}>
-
+      <aside
+        ref={sidebarRef}
+        className={`eg-sidebar${collapsed ? " collapsed" : ""}${mobileOpen ? " mobile-open" : ""}`}
+      >
         {/* ── Logo ── */}
         <div className="eg-sidebar-logo">
           <div className="eg-logo-mark">

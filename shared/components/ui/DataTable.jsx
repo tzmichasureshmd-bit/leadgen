@@ -24,9 +24,40 @@ export default function DataTable({ columns = [], data = [], clearData, progress
           density="compact"
           sx={{
             border: "none",
-            "& .MuiDataGrid-columnHeaders": { backgroundColor: "#f8fafc", fontWeight: 700, fontSize: 12 },
-            "& .MuiDataGrid-cell": { fontSize: 12 },
-            "& .MuiDataGrid-row:hover": { backgroundColor: "#f1f5f9" },
+            fontFamily: "'Inter', -apple-system, sans-serif",
+            "& .MuiDataGrid-columnHeaders": {
+              backgroundColor: "var(--eg-elevated)",
+              fontWeight: 700, fontSize: 12,
+              borderColor: "var(--eg-border)",
+            },
+            "& .MuiDataGrid-columnHeaderTitle": {
+              color: "var(--eg-text-3)",
+              fontWeight: 700, fontSize: 11,
+              textTransform: "uppercase", letterSpacing: ".04em",
+            },
+            "& .MuiDataGrid-cell": {
+              fontSize: 12,
+              color: "var(--eg-text-2)",
+              borderColor: "var(--eg-border-2)",
+            },
+            "& .MuiDataGrid-row": { backgroundColor: "var(--eg-card-bg)" },
+            "& .MuiDataGrid-row:hover": { backgroundColor: "var(--eg-card-hover)" },
+            "& .MuiDataGrid-footerContainer": {
+              backgroundColor: "var(--eg-elevated)",
+              borderColor: "var(--eg-border)",
+              color: "var(--eg-text-2)",
+            },
+            "& .MuiTablePagination-root": { color: "var(--eg-text-2)" },
+            "& .MuiTablePagination-displayedRows": { color: "var(--eg-text-2)" },
+            "& .MuiTablePagination-select": { color: "var(--eg-text-2)" },
+            "& .MuiIconButton-root": { color: "var(--eg-text-3)" },
+            "& .MuiIconButton-root.Mui-disabled": { color: "var(--eg-border)" },
+            "& .MuiCheckbox-root": { color: "var(--eg-text-3)" },
+            "& .MuiCheckbox-root.Mui-checked": { color: "var(--eg-primary)" },
+            "& .MuiDataGrid-virtualScroller": { backgroundColor: "var(--eg-card-bg)" },
+            "& .MuiDataGrid-overlay": { backgroundColor: "var(--eg-card-bg)", color: "var(--eg-text-3)" },
+            "& .MuiLinearProgress-root": { backgroundColor: "var(--eg-border)" },
+            "& .MuiLinearProgress-bar": { backgroundColor: "var(--eg-primary)" },
           }}
         />
       </div>

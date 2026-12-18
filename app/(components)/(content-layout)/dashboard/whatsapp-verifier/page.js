@@ -60,9 +60,14 @@ export default function WhatsAppVerifier() {
   };
 
   const columns = [
-    { field:"phone", headerName:"Phone Number", width:200, renderCell:({row}) => <span className="font-mono text-sm">+{localUser?.countryCode} {row.phone}</span> },
+    { field:"phone", headerName:"Phone Number", width:200, renderCell:({row}) => <span style={{ fontFamily: "monospace", fontSize: 13 }}>+{localUser?.countryCode} {row.phone}</span> },
     { field:"whatsapp", headerName:"WhatsApp", width:180, renderCell:({row}) => (
-      <span className={`px-2 py-1 rounded-full text-xs font-medium flex items-center gap-1 w-fit ${row.whatsapp === "Active" ? "bg-green-100 text-green-700" : row.whatsapp === "Checking..." ? "bg-yellow-100 text-yellow-700 animate-pulse" : "bg-red-100 text-red-700"}`}>
+      <span style={{
+        padding: "2px 10px", borderRadius: "999px", fontSize: 11, fontWeight: 600,
+        display: "inline-flex", alignItems: "center", gap: 4,
+        background: row.whatsapp === "Active" ? "var(--eg-accent-dim)" : row.whatsapp === "Checking..." ? "#E5A33A20" : "#DC5B5B20",
+        color: row.whatsapp === "Active" ? "var(--eg-success)" : row.whatsapp === "Checking..." ? "var(--eg-warning)" : "var(--eg-error)",
+      }}>
         {row.whatsapp === "Active" && <i className="ri-whatsapp-line" />}
         {row.whatsapp}
       </span>
@@ -81,33 +86,34 @@ export default function WhatsAppVerifier() {
           <div className="box-body">
             <div className="grid grid-cols-12 gap-4">
               <div className="col-span-12">
-                <label className="ti-form-select-label">Enter Phone Numbers <span className="text-xs text-gray-400">(one per line, or comma separated)</span></label>
+                <label className="ti-form-select-label">Enter Phone Numbers <span style={{ fontSize: 11, color: "var(--eg-text-3)" }}>(one per line, or comma separated)</span></label>
                 <textarea value={input} onChange={e => setInput(e.target.value)} rows={8} disabled={isVerifying}
-                  className="w-full border border-gray-200 rounded-lg p-3 text-sm focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200 resize-y font-mono"
+                  className="ti-form-input"
+                  style={{ resize: "vertical", fontFamily: "monospace", fontSize: 13 }}
                   placeholder={"9876543210\n8765432109\n7654321098"} />
-                <p className="text-xs text-gray-400 mt-1">Total: <b>{[...new Set(input.split(/[\n,;]+/).map(p => p.trim().replace(/\D/g, "")).filter(p => p.length >= 7))].length}</b> unique numbers</p>
+                <p style={{ fontSize: 11, color: "var(--eg-text-3)", marginTop: 4 }}>Total: <b style={{ color: "var(--eg-text-1)" }}>{[...new Set(input.split(/[\n,;]+/).map(p => p.trim().replace(/\D/g, "")).filter(p => p.length >= 7))].length}</b> unique numbers</p>
               </div>
               {isVerifying && (
                 <div className="col-span-12">
-                  <div className="flex items-center justify-between mb-1">
-                    <span className="text-sm text-gray-600 flex items-center gap-2"><div className="ti-spinner w-4 h-4 text-green-500" role="status" /> Checking {progress.current} of {progress.total}...</span>
-                    <span className="text-sm font-semibold text-green-600">{Math.round((progress.current / progress.total) * 100)}%</span>
+                  <div style={{ display: "flex", justifyContent: "space-between", marginBottom: 4 }}>
+                    <span style={{ fontSize: 13, color: "var(--eg-text-2)", display: "flex", alignItems: "center", gap: 6 }}><div className="ti-spinner" style={{ width: 14, height: 14 }} role="status" /> Checking {progress.current} of {progress.total}...</span>
+                    <span style={{ fontSize: 13, fontWeight: 600, color: "var(--eg-primary)" }}>{Math.round((progress.current / progress.total) * 100)}%</span>
                   </div>
-                  <div className="w-full bg-gray-200 rounded-full h-2">
-                    <div className="bg-green-500 h-2 rounded-full transition-all duration-300" style={{ width: `${(progress.current / progress.total) * 100}%` }} />
+                  <div className="eg-progress">
+                    <div className="eg-progress-bar" style={{ width: `${(progress.current / progress.total) * 100}%` }} />
                   </div>
                 </div>
               )}
               <div className="col-span-12 flex gap-2">
                 {isVerifying ? (
-                  <button onClick={stop} className="ti-btn ti-btn-outline !border-red-500 bg-red-500 text-white flex items-center gap-2"><div className="ti-spinner w-4 h-4" role="status" /> Stop</button>
+                  <button onClick={stop} className="ti-btn ti-btn-danger" style={{ display: "flex", alignItems: "center", gap: 6 }}><div className="ti-spinner" style={{ width: 14, height: 14 }} role="status" /> Stop</button>
                 ) : (
-                  <button onClick={start} className="ti-btn bg-green-600 text-white hover:bg-green-700 flex items-center gap-2"><i className="ri-whatsapp-line" /> Start Verification</button>
+                  <button onClick={start} className="ti-btn ti-btn-primary" style={{ display: "flex", alignItems: "center", gap: 6 }}><i className="ri-whatsapp-line" /> Start Verification</button>
                 )}
                 {data.length > 0 && !isVerifying && (
                   <>
-                    <button onClick={() => downloadCSV(data, "whatsapp-verifier", HEADERS)} className="ti-btn ti-btn-outline !border-indigo-500 bg-indigo-500 text-white flex items-center gap-2"><i className="ri-download-2-fill" /> Download All</button>
-                    <button onClick={() => downloadCSV(data.filter(r => r.whatsapp === "Active"), "whatsapp-active", HEADERS)} className="ti-btn bg-green-600 text-white hover:bg-green-700 flex items-center gap-2"><i className="ri-whatsapp-line" /> Download Active Only</button>
+                    <button onClick={() => downloadCSV(data, "whatsapp-verifier", HEADERS)} className="ti-btn ti-btn-outline" style={{ display: "flex", alignItems: "center", gap: 4 }}><i className="ri-download-2-fill" /> Download All</button>
+                    <button onClick={() => downloadCSV(data.filter(r => r.whatsapp === "Active"), "whatsapp-active", HEADERS)} className="ti-btn ti-btn-primary" style={{ display: "flex", alignItems: "center", gap: 4 }}><i className="ri-whatsapp-line" /> Active Only</button>
                   </>
                 )}
               </div>
@@ -117,7 +123,7 @@ export default function WhatsAppVerifier() {
       </div>
       {data.length > 0 && (
         <div className="grid grid-cols-12 mt-4"><div className="col-span-12"><div className="box orders-table">
-          <div className="box-header"><h5 className="box-title">Verification Results <b className="text-green-500">{data.filter(r => r.whatsapp === "Active").length}</b> Active / <b className="text-indigo-500">{data.length}</b> Total</h5></div>
+          <div className="box-header"><h5 className="box-title">Verification Results <b style={{ color: "var(--eg-success)" }}>{data.filter(r => r.whatsapp === "Active").length}</b> Active / <b style={{ color: "var(--eg-primary)" }}>{data.length}</b> Total</h5></div>
           <DataTable columns={columns} data={data} clearData={() => { setData([]); setStats(DEF); }} progressStatus={{ isScraping: isVerifying }} />
         </div></div></div>
       )}

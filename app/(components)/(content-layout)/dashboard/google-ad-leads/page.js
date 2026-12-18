@@ -53,15 +53,15 @@ export default function GoogleAdLeads() {
         <div className="col-span-12"><div className="box">
           <ToolHeader heading="Import Google Ad Leads" url={yt_links?.google || "dQw4w9WgXcQ"} title="Google Ad Leads." historyRequired={false} />
           <div className="box-body">
-            <div className="mb-4 p-3 bg-blue-50 border border-blue-200 rounded-lg text-sm text-blue-700">
-              <i className="ri-information-line mr-1" /> Connect your Google Ads lead form to a Google Sheet, then paste the sheet URL below to import leads.
+            <div style={{ marginBottom:16, padding:"10px 14px", background:"#4387D818", border:"1px solid #4387D830", borderRadius:"var(--r-sm)", fontSize:13, color:"var(--eg-info)" }}>
+              <i className="ri-information-line" style={{ marginRight:4 }} /> Connect your Google Ads lead form to a Google Sheet, then paste the sheet URL below to import leads.
             </div>
             <label className="ti-form-select-label">Google Sheet URL</label>
-            <div className="flex gap-2">
+            <div style={{ display:"flex", gap:8 }}>
               <input type="url" value={sheetUrl} onChange={e => setSheetUrl(e.target.value)} disabled={isLoading}
-                className="flex-1 py-2 px-3 ti-form-input" placeholder="https://docs.google.com/spreadsheets/d/..." />
-              <button onClick={load} disabled={isLoading} className="ti-btn ti-btn-primary flex items-center gap-2 whitespace-nowrap">
-                {isLoading ? <><div className="ti-spinner w-4 h-4" role="status" /> Loading...</> : <><i className="ri-google-line" /> Load Leads</>}
+                className="ti-form-input" style={{ flex:1 }} placeholder="https://docs.google.com/spreadsheets/d/..." />
+              <button onClick={load} disabled={isLoading} className="ti-btn ti-btn-primary" style={{ display:"flex", alignItems:"center", gap:6, whiteSpace:"nowrap" }}>
+                {isLoading ? <><div className="ti-spinner" style={{ width:14, height:14 }} role="status" /> Loading...</> : <><i className="ri-google-line" /> Load Leads</>}
               </button>
             </div>
           </div>
@@ -70,8 +70,8 @@ export default function GoogleAdLeads() {
       {data.length > 0 && (
         <div className="grid grid-cols-12 mt-4"><div className="col-span-12"><div className="box orders-table">
           <div className="box-header"><div className="flex justify-between items-center">
-            <h5 className="box-title">Leads <b className="text-indigo-500">{data.length}</b></h5>
-            <button onClick={() => downloadCSV(data, "google-ad-leads")} className="ti-btn ti-btn-outline !border-indigo-500 bg-indigo-500 text-white flex items-center gap-1 text-sm"><i className="ri-download-2-fill" /> Download</button>
+            <h5 className="box-title">Leads <b style={{ color:"var(--eg-primary)" }}>{data.length}</b></h5>
+            <button onClick={() => downloadCSV(data, "google-ad-leads")} className="ti-btn ti-btn-primary" style={{ display:"flex", alignItems:"center", gap:4, fontSize:13 }}><i className="ri-download-2-fill" /> Download</button>
           </div></div>
           <DataTable columns={columns} data={data} clearData={() => { setData([]); setStats(DEF); }} progressStatus={{}} />
         </div></div></div>

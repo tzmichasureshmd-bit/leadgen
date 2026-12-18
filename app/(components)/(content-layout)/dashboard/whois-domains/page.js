@@ -50,7 +50,7 @@ export default function WhoisDomains() {
   };
 
   const columns = [
-    { field:"domain", headerName:"Domain", width:250, renderCell:({row}) => <Link href={`https://${row.domain}`} target="_blank" className="text-blue-500 hover:underline text-sm">{row.domain}</Link> },
+    { field:"domain", headerName:"Domain", width:250, renderCell:({row}) => <Link href={`https://${row.domain}`} target="_blank" style={{ color: "var(--eg-info)", fontSize: 13 }}>{row.domain}</Link> },
     { field:"registrar", headerName:"Registrar", width:220 },
     { field:"created", headerName:"Created Date", width:180 },
     { field:"expires", headerName:"Expiry Date", width:180 },
@@ -69,24 +69,25 @@ export default function WhoisDomains() {
           <div className="box-body">
             <div className="grid grid-cols-12 gap-4">
               <div className="col-span-12">
-                <label className="ti-form-select-label">Enter Domain Names <span className="text-xs text-gray-400">(one per line, or comma separated)</span></label>
+                <label className="ti-form-select-label">Enter Domain Names <span style={{ fontSize: 11, color: "var(--eg-text-3)" }}>(one per line, or comma separated)</span></label>
                 <textarea value={input} onChange={e => setInput(e.target.value)} rows={8} disabled={isChecking}
-                  className="w-full border border-gray-200 rounded-lg p-3 text-sm focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200 resize-y font-mono"
+                  className="ti-form-input"
+                  style={{ resize: "vertical", fontFamily: "monospace", fontSize: 13 }}
                   placeholder={"google.com\nfacebook.com\nexample.com"} />
               </div>
               {isChecking && (
                 <div className="col-span-12">
-                  <div className="flex items-center justify-between mb-1">
-                    <span className="text-sm text-gray-600">Looking up {progress.current} of {progress.total}...</span>
-                    <span className="text-sm font-semibold text-indigo-600">{Math.round((progress.current / progress.total) * 100)}%</span>
+                  <div style={{ display: "flex", justifyContent: "space-between", marginBottom: 4 }}>
+                    <span style={{ fontSize: 13, color: "var(--eg-text-2)" }}>Looking up {progress.current} of {progress.total}...</span>
+                    <span style={{ fontSize: 13, fontWeight: 600, color: "var(--eg-primary)" }}>{Math.round((progress.current / progress.total) * 100)}%</span>
                   </div>
-                  <div className="w-full bg-gray-200 rounded-full h-2"><div className="bg-indigo-500 h-2 rounded-full transition-all duration-300" style={{ width: `${(progress.current / progress.total) * 100}%` }} /></div>
+                  <div className="eg-progress"><div className="eg-progress-bar" style={{ width: `${(progress.current / progress.total) * 100}%` }} /></div>
                 </div>
               )}
               <div className="col-span-12 flex gap-2">
-                {isChecking ? <button onClick={stop} className="ti-btn ti-btn-outline !border-red-500 bg-red-500 text-white flex items-center gap-2"><div className="ti-spinner w-4 h-4" role="status" /> Stop</button>
-                  : <button onClick={start} className="ti-btn ti-btn-primary flex items-center gap-2"><i className="ri-information-line" /> Start WHOIS Lookup</button>}
-                {data.length > 0 && !isChecking && <button onClick={() => downloadCSV(data, "whois-domains", HEADERS)} className="ti-btn ti-btn-outline !border-indigo-500 bg-indigo-500 text-white flex items-center gap-2"><i className="ri-download-2-fill" /> Download</button>}
+                {isChecking ? <button onClick={stop} className="ti-btn ti-btn-danger" style={{ display: "flex", alignItems: "center", gap: 6 }}><div className="ti-spinner" style={{ width: 14, height: 14 }} role="status" /> Stop</button>
+                  : <button onClick={start} className="ti-btn ti-btn-primary" style={{ display: "flex", alignItems: "center", gap: 6 }}><i className="ri-information-line" /> Start WHOIS Lookup</button>}
+                {data.length > 0 && !isChecking && <button onClick={() => downloadCSV(data, "whois-domains", HEADERS)} className="ti-btn ti-btn-outline" style={{ display: "flex", alignItems: "center", gap: 4 }}><i className="ri-download-2-fill" /> Download</button>}
               </div>
             </div>
           </div>
@@ -94,7 +95,7 @@ export default function WhoisDomains() {
       </div>
       {data.length > 0 && (
         <div className="grid grid-cols-12 mt-4"><div className="col-span-12"><div className="box orders-table">
-          <div className="box-header"><h5 className="box-title">WHOIS Results <b className="text-indigo-500">{data.length}</b></h5></div>
+          <div className="box-header"><h5 className="box-title">WHOIS Results <b style={{ color: "var(--eg-primary)" }}>{data.length}</b></h5></div>
           <DataTable columns={columns} data={data} clearData={() => { setData([]); setStats(DEF); }} progressStatus={{ isScraping: isChecking }} />
         </div></div></div>
       )}

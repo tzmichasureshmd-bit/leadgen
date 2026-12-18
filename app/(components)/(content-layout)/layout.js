@@ -1,6 +1,6 @@
 "use client";
 export const dynamic = "force-dynamic";
-import { useState } from "react";
+import { useState, useEffect, useRef } from "react";
 import Sidebar from "@/shared/components/layout/Sidebar";
 import Header from "@/shared/components/layout/Header";
 import { SnackBar } from "@/shared/components/ui/index";
@@ -25,6 +25,35 @@ function GlobalModals() {
 export default function ContentLayout({ children }) {
   const [collapsed, setCollapsed] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const headerRef = useRef(null);
+  const contentRef = useRef(null);
+  const didAnimate = useRef(false);
+
+  useEffect(() => {
+    if (didAnimate.current) return;
+    didAnimate.current = true;
+
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduced) return;
+
+    import("gsap").then(({ gsap }) => {
+      const tl = gsap.timeline();
+
+      if (headerRef.current) {
+        tl.fromTo(headerRef.current,
+          { y: -10, opacity: 0 },
+          { y: 0, opacity: 1, duration: 0.4, ease: "power2.out" }
+        );
+      }
+      if (contentRef.current) {
+        tl.fromTo(contentRef.current,
+          { y: 16, opacity: 0 },
+          { y: 0, opacity: 1, duration: 0.45, ease: "power2.out" },
+          "-=0.2"
+        );
+      }
+    }).catch(() => {});
+  }, []);
 
   return (
     <div className="eg-shell">
@@ -35,13 +64,15 @@ export default function ContentLayout({ children }) {
         setMobileOpen={setMobileOpen}
       />
       <div className={`eg-workspace${collapsed ? " collapsed" : ""}`}>
-        <Header
-          collapsed={collapsed}
-          setCollapsed={setCollapsed}
-          mobileOpen={mobileOpen}
-          setMobileOpen={setMobileOpen}
-        />
-        <div className="eg-content">
+        <div ref={headerRef}>
+          <Header
+            collapsed={collapsed}
+            setCollapsed={setCollapsed}
+            mobileOpen={mobileOpen}
+            setMobileOpen={setMobileOpen}
+          />
+        </div>
+        <div className="eg-content" ref={contentRef}>
           {children}
         </div>
       </div>

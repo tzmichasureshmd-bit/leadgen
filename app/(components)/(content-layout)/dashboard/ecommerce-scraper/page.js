@@ -75,13 +75,13 @@ export default function EcommerceScraper() {
   };
   const columns = [
     { field:"actions", headerName:"Actions", width:180, renderCell:p => <ActionButtons phone={p.row.phone} email={p.row.email} followUp dataRow={p.row} /> },
-    { field:"url", headerName:"Product URL", width:180, renderCell:({row}) => row.url !== "N/A" ? <Link href={row.url} target="_blank" className="text-blue-500 hover:underline text-xs">View Product</Link> : <span className="text-xs">N/A</span> },
+    { field:"url", headerName:"Product URL", width:180, renderCell:({row}) => row.url !== "N/A" ? <Link href={row.url} target="_blank" style={{ color:"var(--eg-info)", fontSize:12 }}>View Product</Link> : <span style={{ fontSize:12 }}>N/A</span> },
     { field:"title", headerName:"Product Name", width:300 },
     { field:"price", headerName:"Price", width:120 },
     { field:"rating", headerName:"Rating", width:100 },
     { field:"reviews", headerName:"Reviews", width:120 },
     { field:"seller", headerName:"Seller", width:220 },
-    { field:"phone", headerName:"Phone", width:180, renderCell:({row}) => <span className="text-xs">{row.phone !== "N/A" ? `+${localUser?.countryCode} ${row.phone}` : "N/A"}</span> },
+    { field:"phone", headerName:"Phone", width:180, renderCell:({row}) => <span style={{ fontSize:12 }}>{row.phone !== "N/A" ? `+${localUser?.countryCode} ${row.phone}` : "N/A"}</span> },
     { field:"email", headerName:"Email", width:220 },
     { field:"platform", headerName:"Platform", width:120 },
     { field:"keyword", headerName:"Keyword", width:180 },
@@ -99,11 +99,17 @@ export default function EcommerceScraper() {
               <label className="ti-form-select-label">Product Keyword</label>
               <input type="text" value={form.keyword} onChange={e => setForm(p => ({ ...p, keyword: e.target.value }))} className="py-2 px-3 ti-form-input" placeholder="Eg. Mobile Phones, Laptops, Shoes" />
             </div>
-            <div className="col-span-12 xl:col-span-6 my-2 sm:my-0">
+              <div className="col-span-12 xl:col-span-6 my-2 sm:my-0">
               <label className="ti-form-select-label">Platform</label>
-              <div className="flex flex-wrap gap-2">
+              <div style={{ display:"flex", flexWrap:"wrap", gap:6 }}>
                 {PLATFORMS.map(p => (
-                  <button key={p.value} onClick={() => setPlatform(p)} className={`px-3 py-1.5 rounded-lg border text-sm font-medium transition-all ${platform.value === p.value ? "bg-indigo-500 text-white border-indigo-500" : "border-gray-200 text-gray-600 hover:border-indigo-300 hover:bg-indigo-50"}`}>
+                  <button key={p.value} onClick={() => setPlatform(p)} style={{
+                    padding:"5px 12px", borderRadius:"var(--r-sm)", fontSize:13, fontWeight:500,
+                    border:`1px solid ${platform.value === p.value ? "var(--eg-primary)" : "var(--eg-border)"}`,
+                    background: platform.value === p.value ? "var(--eg-primary)" : "transparent",
+                    color: platform.value === p.value ? "#fff" : "var(--eg-text-2)",
+                    cursor:"pointer", transition:"all .15s",
+                  }}>
                     {p.label}
                   </button>
                 ))}
@@ -111,20 +117,20 @@ export default function EcommerceScraper() {
             </div>
             <QueryBox queries={queries} onRemove={i => setQueries(p => p.filter((_, idx) => idx !== i))} onClearAll={() => setQueries([])} disabled={isScraping} />
             <div className="col-span-12 flex flex-wrap gap-2 items-center mt-2">
-              <button type="button" onClick={addQuery} className={`ti-btn ti-btn-outline !border-indigo-500 text-indigo-500 ${form.keyword ? "bg-indigo-500 text-white" : "hover:text-white hover:bg-indigo-500"} hover:!border-indigo-500`}>Add</button>
-              {isScraping && <button type="button" onClick={stop} className="ti-btn ti-btn-outline !border-indigo-500 bg-indigo-500 text-white flex items-center gap-2"><div className="ti-spinner w-4 h-4" role="status" /> Stop</button>}
-              {!isScraping && <button type="button" onClick={start} className={`ti-btn ti-btn-outline !border-indigo-500 text-indigo-500 ${queries.length ? "text-white bg-indigo-500" : "hover:text-white hover:bg-indigo-500"} hover:!border-indigo-500`}>Start</button>}
-              {isScraping && progress.index > 0 && <p className="py-1 px-2 bg-green-50 border border-green-500 rounded-sm text-green-500 text-sm flex items-center gap-1"><span className="relative flex h-3 w-3"><span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75" /><span className="relative inline-flex rounded-full h-3 w-3 bg-green-500" /></span>Processing — <b>{progress.index} {progress.query}...</b></p>}
+              <button type="button" onClick={addQuery} className="ti-btn ti-btn-outline">Add</button>
+              {isScraping && <button type="button" onClick={stop} className="ti-btn ti-btn-danger" style={{ display:"flex", alignItems:"center", gap:6 }}><div className="ti-spinner" style={{ width:14, height:14 }} role="status" /> Stop</button>}
+              {!isScraping && <button type="button" onClick={start} className="ti-btn ti-btn-primary">Start</button>}
+              {isScraping && progress.index > 0 && <p className="scraper-progress"><span style={{ position:"relative", display:"flex", width:12, height:12 }}><span className="animate-ping" style={{ position:"absolute", inset:0, borderRadius:"50%", background:"var(--eg-primary)", opacity:.75 }} /><span style={{ position:"relative", width:12, height:12, borderRadius:"50%", background:"var(--eg-primary)", display:"inline-block" }} /></span>Processing — <b>{progress.index} {progress.query}...</b></p>}
             </div>
           </div>
         </div></div>
       </div>
       <div className="grid grid-cols-12 mt-4"><div className="col-span-12"><div className="box orders-table">
         <div className="box-header"><div className="flex flex-wrap gap-2 justify-between items-center">
-          <h5 className="box-title my-auto">{isScraping && !data.length ? <span className="flex items-center gap-2"><div className="ti-spinner w-5 h-5 text-primary" role="status" /> Processing...</span> : <span>Records <b className="text-indigo-500">{data.length}</b></span>}</h5>
-          {data.length > 0 && <button onClick={() => setShowDownload(true)} className="ti-btn ti-btn-outline !border-indigo-500 bg-indigo-500 text-white hover:bg-indigo-600 flex items-center gap-1 text-sm"><i className="ri-download-2-fill" /> Download</button>}
+          <h5 className="box-title my-auto">{isScraping && !data.length ? <span style={{ display:"flex", alignItems:"center", gap:6 }}><div className="ti-spinner" style={{ width:18, height:18 }} role="status" /> Processing...</span> : <span>Records <b style={{ color:"var(--eg-primary)" }}>{data.length}</b></span>}</h5>
+          {data.length > 0 && <button onClick={() => setShowDownload(true)} className="ti-btn ti-btn-primary" style={{ display:"flex", alignItems:"center", gap:4, fontSize:13 }}><i className="ri-download-2-fill" /> Download</button>}
         </div></div>
-        {data.length > 0 ? <DataTable columns={columns} data={data} clearData={() => { setData([]); setStats(DEF); }} progressStatus={{ isScraping }} /> : <div className="box-body"><p className="text-center text-gray-400 py-8">No data to display. Add queries and click Start.</p></div>}
+        {data.length > 0 ? <DataTable columns={columns} data={data} clearData={() => { setData([]); setStats(DEF); }} progressStatus={{ isScraping }} /> : <div className="box-body"><p style={{ textAlign:"center", color:"var(--eg-text-3)", padding:"32px 0" }}>No data to display. Add queries and click Start.</p></div>}
       </div></div></div>
       <SuccessModal /><LimitErrorModal />
       <DownloadModal csvHeaders={ECOMMERCE_HEADERS} data={data} fileName="ecommerce-scraper" isModal={showDownload} closeModel={() => setShowDownload(false)} />

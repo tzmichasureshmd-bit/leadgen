@@ -9,11 +9,12 @@ function launchChrome() {
   const platform = os.platform();
   let cmd = "";
   if (platform === "win32") {
-    cmd = '"C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe" --remote-debugging-port=9222 --user-data-dir="C:\\chrome-debug" --start-maximized';
+    cmd = '"C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe" --remote-debugging-port=9222 --user-data-dir="C:\\chrome-debug" --start-maximized --no-sandbox --disable-setuid-sandbox';
   } else if (platform === "darwin") {
-    cmd = '"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --remote-debugging-port=9222 --user-data-dir="/tmp/chrome-debug" --start-fullscreen';
+    cmd = '"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --remote-debugging-port=9222 --user-data-dir="/tmp/chrome-debug" --start-fullscreen --no-sandbox';
   } else {
-    cmd = 'google-chrome --remote-debugging-port=9222 --user-data-dir="/tmp/chrome-debug" --start-maximized';
+    // Linux/server: run headless with all required flags
+    cmd = 'google-chrome --remote-debugging-port=9222 --user-data-dir="/tmp/chrome-debug" --headless=new --no-sandbox --disable-setuid-sandbox --disable-dev-shm-usage --disable-gpu';
   }
   exec(cmd, () => {});
 }
@@ -23,6 +24,11 @@ function isPortOpen(port) {
     const conn = net.createConnection({ port }, () => { conn.end(); resolve(true); });
     conn.on("error", () => resolve(false));
   });
+}
+
+export async function GET() {
+  const isOpen = await isPortOpen(9222);
+  return NextResponse.json({ open: isOpen });
 }
 
 export async function POST(req) {
