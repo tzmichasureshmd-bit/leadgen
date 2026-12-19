@@ -38,3 +38,24 @@ node_for_windows.msi
 # Timestamps & misc
 timestamp.json
 external_usage.json
+
+# Logs
+dev.log
+server_out.log
+server_test.log
+
+# Test results
+test-results/
+
+# One-off fix/gen scripts
+fix_*.js
+fix_*.ps1
+gen_*.js
+gen_*.ps1
+patch_*.ps1
+merge_manifests.js
+write_pages.js
+
+# Internal planning docs
+REBUILD_PLAN.md
+REDESIGN_PROGRESS.md
