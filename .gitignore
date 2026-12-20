@@ -18,8 +18,8 @@ json-service.json
 keys.json
 phone_key.js
 
-# Local data
-data/
+# Local data (only root data folder, not shared/data)
+/data/
 
 # Logs
 *.log

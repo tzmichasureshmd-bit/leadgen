@@ -1,0 +1,66 @@
+export const menuItems = [
+  { group: "Main", items: [
+    { title: "Dashboard", href: "/dashboard/home", icon: "ri-home-4-line" },
+  ]},
+  { group: "Search Scrapers", items: [
+    { title: "Google Map Scraper", href: "/dashboard/google-map-scraper", icon: "ri-map-2-line" },
+    { title: "Search Engine Scraper", href: "/dashboard/search-engine-scraper", icon: "ri-search-line" },
+    { title: "Google Ad Leads", href: "/dashboard/google-ad-leads", icon: "ri-google-line" },
+    { title: "Meta Ad Leads", href: "/dashboard/meta-ad-leads", icon: "ri-meta-line" },
+  ]},
+  { group: "Directory Scrapers", items: [
+    { title: "JustDial Scraper", href: "/dashboard/justdial-scraper", icon: "ri-store-2-line" },
+    { title: "JustDial Enquiry", href: "/dashboard/justdial-enquiry-scraper", icon: "ri-question-answer-line" },
+    { title: "IndiaMart Scraper", href: "/dashboard/indiamart-scraper", icon: "ri-building-line" },
+    { title: "IndiaMart Enquiry", href: "/dashboard/indiamart-enquiry-scraper", icon: "ri-mail-open-line" },
+    { title: "ExportersIndia", href: "/dashboard/exportersindia-scraper", icon: "ri-ship-line" },
+    { title: "TradeIndia", href: "/dashboard/tradeindia-scraper", icon: "ri-exchange-line" },
+    { title: "Sulekha Scraper", href: "/dashboard/sulekha-scraper", icon: "ri-service-line" },
+    { title: "Business Directory", href: "/dashboard/business-directory-scraper", icon: "ri-book-2-line" },
+    { title: "Global Directory", href: "/dashboard/global-directory-scraper", icon: "ri-global-line" },
+  ]},
+  { group: "Social & Media", items: [
+    { title: "LinkedIn Directory", href: "/dashboard/linkedin-company-directory", icon: "ri-linkedin-line" },
+    { title: "Facebook Ad Library", href: "/dashboard/facebook-ad-library-scraper", icon: "ri-facebook-line" },
+    { title: "Social Media Scraper", href: "/dashboard/social-media-scraper", icon: "ri-share-line" },
+    { title: "MLM Diary Scraper", href: "/dashboard/mlmdiary-scraper", icon: "ri-group-line" },
+  ]},
+  { group: "eCommerce & Jobs", items: [
+    { title: "eCommerce Scraper", href: "/dashboard/ecommerce-scraper", icon: "ri-shopping-cart-line" },
+    { title: "Job Portal Scraper", href: "/dashboard/job-portal-scraper", icon: "ri-briefcase-line" },
+    { title: "Real Estate Scraper", href: "/dashboard/real-estate-scraper", icon: "ri-home-line" },
+  ]},
+  { group: "Company Data", items: [
+    { title: "GST No. Scraper", href: "/dashboard/gst-no-scraper", icon: "ri-government-line" },
+    { title: "MSME Company", href: "/dashboard/msme-company", icon: "ri-building-4-line" },
+    { title: "NSE/BSE Company", href: "/dashboard/nse-bse-company", icon: "ri-stock-line" },
+    { title: "Pvt. Ltd. Scraper", href: "/dashboard/pvt-ltd-scraper", icon: "ri-bank-line" },
+    { title: "Dun & Bradstreet", href: "/dashboard/dun-and-bradstreet", icon: "ri-bar-chart-line" },
+    { title: "Company Contact", href: "/dashboard/company-contact-scraper", icon: "ri-contacts-line" },
+  ]},
+  { group: "Contact Scrapers", items: [
+    { title: "Email Scraper", href: "/dashboard/email-scraper", icon: "ri-mail-line" },
+    { title: "Phone No. Scraper", href: "/dashboard/phone-no-scraper", icon: "ri-phone-line" },
+    { title: "WhatsApp Scraper", href: "/dashboard/whatsapp-number-scraper", icon: "ri-whatsapp-line" },
+    { title: "WhatsApp Groups", href: "/dashboard/whatsapp-group-scraper", icon: "ri-group-2-line" },
+  ]},
+  { group: "Website Tools", items: [
+    { title: "Website Data Scraper", href: "/dashboard/website-data-scraper", icon: "ri-global-line" },
+    { title: "Live Website Scraping", href: "/dashboard/live-website-scraping", icon: "ri-radar-line" },
+    { title: "Live Website Data", href: "/dashboard/live-website-data", icon: "ri-database-2-line" },
+    { title: "Live Website Checker", href: "/dashboard/live-website-checker", icon: "ri-checkbox-circle-line" },
+    { title: "Image Data Scraper", href: "/dashboard/image-data-scraper", icon: "ri-image-line" },
+    { title: "Document Scraper", href: "/dashboard/document-data-scraper", icon: "ri-file-text-line" },
+  ]},
+  { group: "Verifiers", items: [
+    { title: "Email Verifier", href: "/dashboard/email-verifier", icon: "ri-mail-check-line" },
+    { title: "Phone Verifier", href: "/dashboard/phone-verifier", icon: "ri-phone-check-line" },
+    { title: "WhatsApp Verifier", href: "/dashboard/whatsapp-verifier", icon: "ri-whatsapp-line" },
+    { title: "Verified Domains", href: "/dashboard/verified-domains", icon: "ri-shield-check-line" },
+    { title: "WHOIS Domains", href: "/dashboard/whois-domains", icon: "ri-information-line" },
+  ]},
+  { group: "CRM", items: [
+    { title: "Custom Leads", href: "/dashboard/custom-leads", icon: "ri-user-add-line" },
+    { title: "Follow-up History", href: "/dashboard/followup-history", icon: "ri-history-line" },
+  ]},
+];
