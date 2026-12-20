@@ -8,6 +8,8 @@ RUN npm install --legacy-peer-deps
 
 COPY . .
 
+RUN npm run build
+
 EXPOSE 3001
 
 CMD ["node", "start_server.js"]
